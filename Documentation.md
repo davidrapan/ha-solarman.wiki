@@ -8,12 +8,6 @@
 - Hybrid & 2/4MPPT:
 [Deye Modbus protocol V118.pdf](https://github.com/user-attachments/files/16597960/Deye.Modbus.protocol.V118.pdf)  
 
-### Afore
-- [211208 - Afore T6 communication protocol V1.0-211109.xlsx](https://github.com/user-attachments/files/17139137/211208.-.Afore.T6.communication.protocol.V1.0-211109.xlsx)
-
-### KSTAR
-- [KSTAR Hybrid Inverter Modbus V2.9.1_2024.07.21.pdf](https://github.com/user-attachments/files/17555061/KSTAR.Hybrid.Inverter.Modbus.V2.9.1_2024.07.21.pdf)
-
 ### Sofar
 - HYD: 
   - [SOFARSOLAR ModBus-RTU Communication Protocol.pdf](https://github.com/user-attachments/files/16641716/SOFARSOLAR.ModBus-RTU.Communication.Protocol.pdf)
@@ -27,8 +21,17 @@
   - [RS485_MODBUS-Hybrid-BACoghlan-201811228-1854.pdf](https://github.com/user-attachments/files/16650051/RS485_MODBUS-Hybrid-BACoghlan-201811228-1854.pdf)
 - 1P-5g: [Without.Control.Grid-Tied.EN.2021.5.26_RS485_MODBUS.pdf](https://github.com/user-attachments/files/16645937/Without.Control.Grid-Tied.EN.2021.5.26_RS485_MODBUS.pdf)  
 
-### INVT
-- [INVT.XG.XD.Inverter.Modbus.RTU.Protocol.pdf](https://github.com/user-attachments/files/17296023/INVT.XG.XD.Inverter.Modbus.RTU.Protocol.pdf)
+### Afore
+- [211208 - Afore T6 communication protocol V1.0-211109.xlsx](https://github.com/user-attachments/files/17139137/211208.-.Afore.T6.communication.protocol.V1.0-211109.xlsx)
+
+### KSTAR
+- [KSTAR Hybrid Inverter Modbus V2.9.1_2024.07.21.pdf](https://github.com/user-attachments/files/17555061/KSTAR.Hybrid.Inverter.Modbus.V2.9.1_2024.07.21.pdf)
 
 ### CHINT
 - [Hybrid.Modbus.Protocol.per.inverter.ibridi.pdf](https://github.com/user-attachments/files/17295986/Hybrid.Modbus.Protocol.per.inverter.ibridi.pdf)
+
+### INVT
+- [INVT.XG.XD.Inverter.Modbus.RTU.Protocol.pdf](https://github.com/user-attachments/files/17296023/INVT.XG.XD.Inverter.Modbus.RTU.Protocol.pdf)
+
+### swatten
+- [Swatten.inverter.Modbus.table.xlsx](https://github.com/user-attachments/files/17558047/Swatten.inverter.Modbus.table.xlsx)
