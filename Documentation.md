@@ -23,8 +23,9 @@
 [sofarhyd-es-me3000sp-modbus-protocol.pdf](https://github.com/user-attachments/files/16822163/sofarhyd-es-me3000sp-modbus-protocol.pdf)
 
 ### Solis
-- Hybrid: 
-[RS485_MODBUS-Hybrid-BACoghlan-201811228-1854.pdf](https://github.com/user-attachments/files/16650051/RS485_MODBUS-Hybrid-BACoghlan-201811228-1854.pdf)
+- Hybrid:
+  - [1619515984065-_without-control-hybrid-en-2020.9.15_rs485_modbus-esinv-33000id-hybrid-inverter.pdf](https://github.com/user-attachments/files/17557885/1619515984065-_without-control-hybrid-en-2020.9.15_rs485_modbus-esinv-33000id-hybrid-inverter.pdf)
+  - [RS485_MODBUS-Hybrid-BACoghlan-201811228-1854.pdf](https://github.com/user-attachments/files/16650051/RS485_MODBUS-Hybrid-BACoghlan-201811228-1854.pdf)
 - 1P-5g: [Without.Control.Grid-Tied.EN.2021.5.26_RS485_MODBUS.pdf](https://github.com/user-attachments/files/16645937/Without.Control.Grid-Tied.EN.2021.5.26_RS485_MODBUS.pdf)  
 
 ### INVT
