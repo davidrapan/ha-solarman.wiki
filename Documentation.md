@@ -12,7 +12,7 @@
 - Hybrid: [211208 - Afore T6 communication protocol V1.0-211109.xlsx](https://github.com/user-attachments/files/17139137/211208.-.Afore.T6.communication.protocol.V1.0-211109.xlsx)
 
 ### KSTAR
-- Hybrid: [KSTAR.Hybrid.Inverter.Modbus.V2.8_2024.06.17_20240805142523.pdf](https://github.com/user-attachments/files/17542407/KSTAR.Hybrid.Inverter.Modbus.V2.8_2024.06.17_20240805142523.pdf)
+- Hybrid: [KSTAR Hybrid Inverter Modbus V2.9.1_2024.07.21.pdf](https://github.com/user-attachments/files/17555061/KSTAR.Hybrid.Inverter.Modbus.V2.9.1_2024.07.21.pdf)
 
 ### Sofar
 - G3: 
