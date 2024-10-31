@@ -19,10 +19,15 @@
 - Hybrid:
   - [1619515984065-_without-control-hybrid-en-2020.9.15_rs485_modbus-esinv-33000id-hybrid-inverter.pdf](https://github.com/user-attachments/files/17557885/1619515984065-_without-control-hybrid-en-2020.9.15_rs485_modbus-esinv-33000id-hybrid-inverter.pdf)
   - [RS485_MODBUS-Hybrid-BACoghlan-201811228-1854.pdf](https://github.com/user-attachments/files/16650051/RS485_MODBUS-Hybrid-BACoghlan-201811228-1854.pdf)
-- 1P-5g: [Without.Control.Grid-Tied.EN.2021.5.26_RS485_MODBUS.pdf](https://github.com/user-attachments/files/16645937/Without.Control.Grid-Tied.EN.2021.5.26_RS485_MODBUS.pdf)  
+- 1P-5g: [Without.Control.Grid-Tied.EN.2021.5.26_RS485_MODBUS.pdf](https://github.com/user-attachments/files/16645937/Without.Control.Grid-Tied.EN.2021.5.26_RS485_MODBUS.pdf)
+
+### Solarman
+- DTSD422-D3: [Solarman DTSD422-D3_modbus_1730182189251_mwaox_CN.xlsx](https://github.com/user-attachments/files/17587006/Solarman.DTSD422-D3_modbus_1730182189251_mwaox_CN.xlsx)
+- DDZY422-D2: [DDZY422-D2型单相远程费控智能电能表-modbus通讯内容（HT-YF2018-0929-01）_1729757263801_10de75.xlsx](https://github.com/user-attachments/files/17586995/DDZY422-D2.-modbus.HT-YF2018-0929-01._1729757263801_10de75.xlsx)
 
 ### Afore
-- [211208 - Afore T6 communication protocol V1.0-211109.xlsx](https://github.com/user-attachments/files/17139137/211208.-.Afore.T6.communication.protocol.V1.0-211109.xlsx)
+- T6: [211208 - Afore T6 communication protocol V1.0-211109.xlsx](https://github.com/user-attachments/files/17139137/211208.-.Afore.T6.communication.protocol.V1.0-211109.xlsx)
+- T4: [MODBUS RTU for 3 phase inverters AFORE T4 protcol.pdf](https://github.com/user-attachments/files/17586963/MODBUS.RTU.for.3.phase.inverters.AFORE.T4.protcol.pdf)
 
 ### KSTAR
 - [KSTAR Hybrid Inverter Modbus V2.9.1_2024.07.21.pdf](https://github.com/user-attachments/files/17555061/KSTAR.Hybrid.Inverter.Modbus.V2.9.1_2024.07.21.pdf)
