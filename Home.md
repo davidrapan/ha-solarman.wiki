@@ -19,6 +19,7 @@ _More 'bout that [here](https://github.com/davidrapan/ha-solarman/wiki/Naming-Sc
 - Implementation mainly focused on performance and reliability
 - Discovery and not just during configuration but also as part of initialization (i.e. adapts to changed IP)
 - Registers which will be part of a request are decided dynamically (when not set in the inverter profile)
+  - Possible to request value from different modbus memory areas (e.g. function code 3 and 4) using the same register address
   - Can be requested individually in specific intervals according to their `update_interval` value set in the inverter profile file (defaults to 60 seconds)
 - Attribute type of a sensor which can be attached to any other sensor
 - Configuration items for Battery Nominal Voltage and Battery Life Cycle Rating for calculating SOH and life cycles of the battery
