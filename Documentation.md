@@ -34,14 +34,14 @@
 ### KSTAR
 - [KSTAR Hybrid Inverter Modbus V2.9.1_2024.07.21.pdf](https://github.com/user-attachments/files/17555061/KSTAR.Hybrid.Inverter.Modbus.V2.9.1_2024.07.21.pdf)
 
-### HINEN
-- [Inverter.Modbus.RTU.Protocol.V1.62.20240927.xlsx](https://github.com/user-attachments/files/17622814/Inverter.Modbus.RTU.Protocol.V1.62.20240927.xlsx)
-
 ### CHINT
 - [Hybrid.Modbus.Protocol.per.inverter.ibridi.pdf](https://github.com/user-attachments/files/17295986/Hybrid.Modbus.Protocol.per.inverter.ibridi.pdf)
 
 ### INVT
 - [INVT.XG.XD.Inverter.Modbus.RTU.Protocol.pdf](https://github.com/user-attachments/files/17296023/INVT.XG.XD.Inverter.Modbus.RTU.Protocol.pdf)
+
+### hinen
+- [Inverter.Modbus.RTU.Protocol.V1.62.20240927.xlsx](https://github.com/user-attachments/files/17622814/Inverter.Modbus.RTU.Protocol.V1.62.20240927.xlsx)
 
 ### swatten
 - [Swatten.inverter.Modbus.table.xlsx](https://github.com/user-attachments/files/17558047/Swatten.inverter.Modbus.table.xlsx)
