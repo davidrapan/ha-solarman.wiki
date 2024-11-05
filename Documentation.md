@@ -38,7 +38,7 @@
 - [Hybrid.Modbus.Protocol.per.inverter.ibridi.pdf](https://github.com/user-attachments/files/17295986/Hybrid.Modbus.Protocol.per.inverter.ibridi.pdf)
 
 ### INVT
-- [INVT.XG.XD.Inverter.Modbus.RTU.Protocol.pdf](https://github.com/user-attachments/files/17296023/INVT.XG.XD.Inverter.Modbus.RTU.Protocol.pdf)
+- [INVT.Modbus.July.2024.pdf](https://github.com/user-attachments/files/17638743/INVT.Modbus.July.2024.pdf)
 
 ### hinen
 - [Inverter.Modbus.RTU.Protocol.V1.62.20240927.xlsx](https://github.com/user-attachments/files/17622814/Inverter.Modbus.RTU.Protocol.V1.62.20240927.xlsx)
