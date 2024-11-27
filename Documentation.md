@@ -40,6 +40,9 @@
 ### INVT
 - [INVT.Modbus.July.2024.pdf](https://github.com/user-attachments/files/17638743/INVT.Modbus.July.2024.pdf)
 
+### BLUESUN
+- [Bluesun.xlsx](https://github.com/user-attachments/files/17939106/Bluesun.xlsx)
+
 ### hinen
 - [Inverter.Modbus.RTU.Protocol.V1.62.20240927.xlsx](https://github.com/user-attachments/files/17622814/Inverter.Modbus.RTU.Protocol.V1.62.20240927.xlsx)
 
