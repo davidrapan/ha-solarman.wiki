@@ -1,6 +1,6 @@
 **Supported are both Wireless & Ethernet versions of the Stick Logger.**
 
-_Integration should work with really wide range of devices. That also means all devices supported by Stephan Joubert's integration._
+_Integration should work with really wide range of devices (including all devices supported by Stephan Joubert's integration)._
 
 # ✔️ Confirmed
 _Here is a list of devices confirmed from users._
