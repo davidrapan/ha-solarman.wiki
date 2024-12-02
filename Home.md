@@ -13,7 +13,7 @@ _What you need to know before for example switching from Stephan Joubert's integ
 _More 'bout that [here](https://github.com/davidrapan/ha-solarman/wiki/Naming-Scheme#sensor-renaming-w-history)_
 
 > [!CAUTION] 
-> Way more dangerous is when you load wrong profile (e.g. `deye_hybrid.yaml` instead of `deye_sg04lp3.yaml`). It will mess up with your values and thus history (you will have to correct all values manually using Developer Tools) so be careful with selecting appropriate profile under existing name (e.g. when you're re-adding device for some reason).
+> Far more dangerous is when you are already using the integration and then you (for any reason) reconfigure your device using wrong profile (e.g. `deye_hybrid.yaml` instead of `deye_sg04lp3.yaml`). It will mess up with your values and thus history (you will have to correct all values manually using Developer Tools) so be careful with selecting appropriate profile under existing name (e.g. when you're re-adding device for some reason).
 
 # 🎁 Features
 - Implementation mainly focused on performance and reliability
