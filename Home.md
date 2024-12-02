@@ -18,6 +18,8 @@ _More 'bout that [here](https://github.com/davidrapan/ha-solarman/wiki/Naming-Sc
 # 🎁 Features
 - Implementation mainly focused on performance and reliability
 - Discovery not just during configuration but also as part of initialization (i.e. adapts to IP changes)
+- Device autodetection for inverters compatible w/ Deye
+- Configurable number of MPPTs and phases so you can monitor only the values ​​that matter!
 - Registers which will be part of a request are decided dynamically:
   - Requested can be values even from different modbus memory areas (e.g. function code 3 and 4) using the same register address
   - Different update intervals according to their `update_interval` property set in the inverter profile file (defaults to 60 seconds)
