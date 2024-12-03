@@ -74,7 +74,7 @@ Total losses = Total Energy Import(Bought) + Total Production + Total Battery Di
 
 #### ⚡ Today(Daily) losses calculation [kWh]:
 ```
-Today(Daily) losses = Today(Daily) Energy Import(Bought) + Today(Daily) Production + Today(Daily) Battery Discharge - Today(Daily) Energy Export(Sold) - Today(Daily) Battery Charge - Today(Daily) Load Consumption
+Today losses = Today Energy Import(Bought) + Today Production + Today Battery Discharge - Today Energy Export(Sold) - Today Battery Charge - Today Load Consumption
 ```
 
 _To get value which is in Energy Dashboard as "Home Consumption" remove subtraction of Load Consumption from the above._  
