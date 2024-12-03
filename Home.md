@@ -64,7 +64,7 @@ _So for those curious enough here is some insight..._
 
 #### ⚡ Inverter power losses calculation [W]:
 ```
-Power losses = Battery Power + PV1 Power + PV2 Power - Inverter Power
+Power losses = Battery Power + PV1 Power + PV2 Power + ... - Output Power
 ```
 
 #### ⚡ Total losses calculation [kWh]:
