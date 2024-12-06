@@ -1,3 +1,9 @@
+**Supported are both Wireless & Ethernet versions of the Stick Logger.**
+
+_Integration should work with really wide range of devices (including all devices supported by Stephan Joubert's integration)._
+
+# ✔️ Confirmed
+_Here is a list of devices confirmed from users._
 | Device                                       | Autodetection | Profile |
 |----------------------------------------------|---------------|---------|
 | [SUN-5/6/8/10/12/15/20/25K-SG01HP3-EU-AM2](https://www.deyeinverter.com/product/hybrid-inverter-1/sun5-6-8-10-12-15-20ksg01hp3euam2-520kw-three-phase-2-mppt-hybrid-inverter-high-voltage-battery.html) | :heavy_check_mark: | [deye_sg01hp3.yaml](https://github.com/davidrapan/ha-solarman/blob/main/custom_components/solarman/inverter_definitions/deye_sg01hp3.yaml) |
