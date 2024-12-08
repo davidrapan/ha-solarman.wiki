@@ -12,8 +12,9 @@ _What you need to know before for example switching from Stephan Joubert's integ
 3. Entity naming across inverter profiles in this repo is mostly standardized (changed). But don't be scared of changed entity names - entity_ids (If you are coming from different integration HA is smart enough to keep history of all of your sensors and you can even transfer sensor's history under new name - entity_id).  
 _More 'bout that [here](https://github.com/davidrapan/ha-solarman/wiki/Naming-Scheme#sensor-renaming-w-history)_
 
-> [!CAUTION] 
-> Far more dangerous is when you are already using the integration and then you (for any reason) reconfigure your device using wrong profile (e.g. `deye_hybrid.yaml` instead of `deye_sg04lp3.yaml`). It will mess up with your values and thus history (you will have to correct all values manually using Developer Tools) so be careful with selecting appropriate profile under existing name (e.g. when you're re-adding device for some reason).
+> [!CAUTION]  
+> - **Since autodetection was implemented > [v24.12.02](https://github.com/davidrapan/ha-solarman/releases/tag/v24.12.02), probably no longer applies:**
+>   - Far more dangerous is when you are already using the integration and then you (for any reason) reconfigure your device using wrong profile (e.g. `deye_hybrid.yaml` instead of `deye_p3.yaml`). It will mess up with your values and thus history (you will have to correct all values manually using Developer Tools) so be careful with selecting appropriate profile under existing name (e.g. when you're re-adding device for some reason).
 
 # 🎁 Features
 - Implementation mainly focused on performance and reliability
