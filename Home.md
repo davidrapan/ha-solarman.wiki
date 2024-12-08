@@ -14,7 +14,7 @@ _More 'bout that [here](https://github.com/davidrapan/ha-solarman/wiki/Naming-Sc
 
 > [!CAUTION]  
 > **Since autodetection was implemented > [v24.12.02](https://github.com/davidrapan/ha-solarman/releases/tag/v24.12.02), probably no longer applies:**
->   - Far more dangerous is when you are already using the integration and then you (for any reason) reconfigure your device using wrong profile (e.g. `deye_hybrid.yaml` instead of `deye_p3.yaml`). It will mess up with your values and thus history (you will have to correct all values manually using Developer Tools) so be careful with selecting appropriate profile under existing name (e.g. when you're re-adding device for some reason).
+> - Far more dangerous is when you are already using the integration and then you (for any reason) reconfigure your device using wrong profile (e.g. `deye_hybrid.yaml` instead of `deye_p3.yaml`). It will mess up with your values and thus history (you will have to correct all values manually using Developer Tools) so be careful with selecting appropriate profile under existing name (e.g. when you're re-adding device for some reason).
 
 # 🎁 Features
 - Implementation mainly focused on performance and reliability
