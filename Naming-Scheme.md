@@ -1,3 +1,5 @@
+[Home Assistant Entity naming](https://developers.home-assistant.io/docs/core/entity/#entity-naming)
+
 # Sensor renaming w/ history
 
 _Get out of shackles of unperturbable past!_
