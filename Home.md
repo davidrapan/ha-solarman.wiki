@@ -25,6 +25,7 @@ _More 'bout that [here](https://github.com/davidrapan/ha-solarman/wiki/Naming-Sc
   - Requested can be values even from different modbus memory areas (e.g. function code 3 and 4) using the same register address
   - Different update intervals according to their `update_interval` property set in the inverter profile file (defaults to 60 seconds)
 - Attribute type of a sensor which can be attached to any other sensor
+  - Used for static info such as serial number, etc.
 - Configuration items for Battery Nominal Voltage and Battery Life Cycle Rating for calculating SOH and life cycles of the battery
 - Supports configuration of inverter (Battery, Zero Export power, Grid Export Surplus, Work Mode Programs, ...)
   - Number, Select, Switch, Time, Datetime and Button platforms for configuring the inverter
