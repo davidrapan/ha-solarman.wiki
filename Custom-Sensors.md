@@ -124,8 +124,9 @@ _Custom sensor examples._
   rule: 1
   digits: 1
   scale: 0.1
-  registers: [0x0208, 0x0211, 0x0203, 0x0209, 0x0202]
+  registers: [0x01F5, 0x0208, 0x0211, 0x0203, 0x0209, 0x0202]
   sensors:
+    - registers: [0x01F5]
     - registers: [0x0208]
     - registers: [0x0211]
     - registers: [0x0203]
@@ -148,6 +149,8 @@ _Custom sensor examples._
   scale: 0.1
   registers:
     [
+      0x01F8,
+      0x01F9,
       0x020A,
       0x020B,
       0x0216,
@@ -160,6 +163,7 @@ _Custom sensor examples._
       0x0205,
     ]
   sensors:
+    - registers: [0x01F8, 0x01F9]
     - registers: [0x020A, 0x020B]
     - registers: [0x0216, 0x0217]
     - registers: [0x0206, 0x0207]
