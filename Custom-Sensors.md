@@ -55,22 +55,18 @@ _Custom sensor examples._
   uom: kWh
   rule: 1
   digits: 1
-  registers: [0x0208, 0x0211, 0x0203, 0x0209, 0x020E, 0x0202]
+  scale: 0.1
+  registers: [0x01F5, 0x0208, 0x0211, 0x0203, 0x0209, 0x020E, 0x0202]
   sensors:
-    - scale: 0.1
-      registers: [0x0208]
-    - scale: 0.1
-      registers: [0x0211]
-    - scale: 0.1
-      registers: [0x0203]
+    - registers: [0x01F5]
+    - registers: [0x0208]
+    - registers: [0x0211]
+    - registers: [0x0203]
     - operator: subtract
-      scale: 0.1
       registers: [0x0209]
     - operator: subtract
-      scale: 0.1
       registers: [0x020E]
     - operator: subtract
-      scale: 0.1
       registers: [0x0202]
 ```
 
@@ -84,8 +80,11 @@ _Custom sensor examples._
   uom: kWh
   rule: 3
   digits: 1
+  scale: 0.1
   registers:
     [
+      0x01F8,
+      0x01F9,
       0x020A,
       0x020B,
       0x0216,
@@ -100,20 +99,15 @@ _Custom sensor examples._
       0x0205,
     ]
   sensors:
-    - scale: 0.1
-      registers: [0x020A, 0x020B]
-    - scale: 0.1
-      registers: [0x0216, 0x0217]
-    - scale: 0.1
-      registers: [0x0206, 0x0207]
+    - registers: [0x01F8, 0x01F9]
+    - registers: [0x020A, 0x020B]
+    - registers: [0x0216, 0x0217]
+    - registers: [0x0206, 0x0207]
     - operator: subtract
-      scale: 0.1
       registers: [0x020C, 0x020D]
     - operator: subtract
-      scale: 0.1
       registers: [0x020F, 0x0210]
     - operator: subtract
-      scale: 0.1
       registers: [0x0204, 0x0205]
 ```
 
@@ -129,19 +123,15 @@ _Custom sensor examples._
   uom: kWh
   rule: 1
   digits: 1
+  scale: 0.1
   registers: [0x0208, 0x0211, 0x0203, 0x0209, 0x0202]
   sensors:
-    - scale: 0.1
-      registers: [0x0208]
-    - scale: 0.1
-      registers: [0x0211]
-    - scale: 0.1
-      registers: [0x0203]
+    - registers: [0x0208]
+    - registers: [0x0211]
+    - registers: [0x0203]
     - operator: subtract
-      scale: 0.1
       registers: [0x0209]
     - operator: subtract
-      scale: 0.1
       registers: [0x0202]
 ```
 
@@ -155,6 +145,7 @@ _Custom sensor examples._
   uom: kWh
   rule: 3
   digits: 1
+  scale: 0.1
   registers:
     [
       0x020A,
@@ -169,25 +160,19 @@ _Custom sensor examples._
       0x0205,
     ]
   sensors:
-    - scale: 0.1
-      registers: [0x020A, 0x020B]
-    - scale: 0.1
-      registers: [0x0216, 0x0217]
-    - scale: 0.1
-      registers: [0x0206, 0x0207]
+    - registers: [0x020A, 0x020B]
+    - registers: [0x0216, 0x0217]
+    - registers: [0x0206, 0x0207]
     - operator: subtract
-      scale: 0.1
       registers: [0x020C, 0x020D]
     - operator: subtract
-      scale: 0.1
       registers: [0x0204, 0x0205]
 ```
 
 # Battery Power ∇ [W]
-**Description**: Inverts value of Battery Power (for cases where in/out separation needed). Also includes an example of entity_id differentiation (cause of the '∇')
+**Description**: Inverts value of Battery Power (for cases where is in/out separation needed)
 ```
 - name: Battery Power ∇
-  entity_id: battery_power_inverted
   class: power
   state_class: measurement
   uom: W
