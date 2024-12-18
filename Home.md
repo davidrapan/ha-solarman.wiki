@@ -28,7 +28,7 @@ _More 'bout that [here](https://github.com/davidrapan/ha-solarman/wiki/Naming-Sc
   - Used for static info such as serial number, etc.
 - Configuration items for Battery Nominal Voltage and Battery Life Cycle Rating for calculating SOH and life cycles of the battery
 - Supports configuration of inverter (Battery, Zero Export power, Grid Export Surplus, Work Mode Programs, ...)
-  - Number, Select, Switch, Time, Datetime and Button platforms for configuring the inverter
+  - Number, Select, Switch, Button, Datetime and Time platforms for configuring the inverter
 - Configuring of the inverter **won't interrupt fetching and has long enough timeout to overcome stick unresponsiveness**
 
 > [!WARNING]  
