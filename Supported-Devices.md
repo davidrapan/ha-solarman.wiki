@@ -3,7 +3,7 @@
 _Integration should work with really wide range of devices (including all devices supported by Stephan Joubert's integration)._
 
 # ✔️ Confirmed
-_A list of devices that users have confirmed to be working.._
+_A list of devices that users have confirmed to be working._
 | Device                                       | Autodetection | Profile |
 |----------------------------------------------|---------------|---------|
 | [SUN-4/5/6/7/8/10/12K-G05](https://deyeinverter.com/deyeinverter/2021/12/28/%E3%80%90b%E3%80%91%E6%9C%8D%E5%8A%A1%E6%8C%87%E5%8D%97-%E7%BB%84%E4%B8%B2%E4%B8%89%E7%9B%B8-sun-(4-12)k-g05-deye-%E5%BD%A9%E5%8D%B0-157g%E9%93%9C%E7%89%88%E7%BA%B8%E8%8B%B1%E6%96%87%E5%8D%95%E9%A1%B5.pdf) | :heavy_check_mark: | [deye_string.yaml](https://github.com/davidrapan/ha-solarman/blob/main/custom_components/solarman/inverter_definitions/deye_string.yaml) |
