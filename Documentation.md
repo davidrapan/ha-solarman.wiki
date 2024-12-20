@@ -1,10 +1,9 @@
 # 🚌 Modbus
 
 ### Deye
-- SG04LP3:
-[（新）MODBUS RTU三相储能通信规约V105.1-20231006.pdf](https://github.com/user-attachments/files/16798469/MODBUS.RTU.V105.1-20231006.pdf)  
-- SG01HP3: 
-[MODBUSRTU.V104.3.1.1111_SG01-HP3-AM2.pdf](https://github.com/user-attachments/files/16597916/MODBUSRTU.V104.3.1.1111_SG01-HP3-AM2.pdf)  
+- Three Phase:
+  - SG04LP3: [MODBUSRTU三相储能通信规约V105.2-20240401.pdf](https://github.com/user-attachments/files/18215441/MODBUSRTU.V105.2-20240401.pdf)
+  - SG01HP3: [MODBUSRTU.V104.3.1.1111_SG01-HP3-AM2.pdf](https://github.com/user-attachments/files/16597916/MODBUSRTU.V104.3.1.1111_SG01-HP3-AM2.pdf)  
 - Hybrid & 2/4MPPT:
 [Deye Modbus protocol V118.pdf](https://github.com/user-attachments/files/16597960/Deye.Modbus.protocol.V118.pdf)  
 
