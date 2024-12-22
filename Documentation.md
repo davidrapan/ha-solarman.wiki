@@ -10,8 +10,7 @@
 - HYD: 
   - [SOFARSOLAR ModBus-RTU Communication Protocol.pdf](https://github.com/user-attachments/files/16641716/SOFARSOLAR.ModBus-RTU.Communication.Protocol.pdf)
   - [sofarhyd-es-me3000sp-modbus-protocol.pdf](https://github.com/user-attachments/files/16822163/sofarhyd-es-me3000sp-modbus-protocol.pdf)
-- G3: 
-[SOFAR-G3.External.Modbus.Protocol-EN-V1.10.20220622.xlsx](https://github.com/user-attachments/files/17180102/SOFAR-G3.External.Modbus.Protocol-EN-V1.10.20220622.xlsx)
+- G3: [SOFAR_Modbus_Protocol_English_G3_V1.22.only.3PH.xlsx](https://github.com/user-attachments/files/18220633/SOFAR_Modbus_Protocol_English_G3_V1.22.only.3PH.xlsx)
 
 ### Solis
 - Hybrid:
