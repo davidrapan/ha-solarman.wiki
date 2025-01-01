@@ -3,7 +3,7 @@ Welcome to the Solarman Stick Logger wiki!
 _Here you can read about some of the need-to-knows, excessive integration features as well many general energy tips and tricks_
 
 > [!TIP]
-> **Doesn't apply for firmware version 1144 and above:**
+> **Doesn't really apply for firmware versions 1144 and above:**
 > - If you are not living in a place where is energy cost calculated as sum of all three phases (e.g. Germany) but living in a place where is energy cost calculated for each phase individually (e.g. Czechia) in a three-phase systems then set the Zero Export value to at least 100 W. You will save some money! 😉
 
 # ✍ Changes
