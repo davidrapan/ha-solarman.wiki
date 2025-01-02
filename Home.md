@@ -7,7 +7,7 @@ _Here you can read about some of the need-to-knows, excessive integration featur
 > - If you are not living in a place where is energy cost calculated as sum of all three phases (e.g. Germany) but living in a place where is energy cost calculated for each phase individually (e.g. Czechia) in a three-phase systems then set the Zero Export value to at least 100 W. You will save some money! 😉
 
 # ✍ Changes
-_What you need to know before for example switching from Stephan Joubert's integration._
+_What you need to know before switching from Stephan Joubert's integration, for example._
 1. Any custom inverter definition profiles (arbitrarily named) has to be within `inverter_definitions/custom/` directory to persist through integration updates, etc.
 2. Sensors update interval is way more frequent but it does mainly affects sensors like current power, etc. And in a way so that you can always have the most recent and accurate information possible for your automations and live view. When comes to the actual data stored within HA that is controlled by recorder and its sampling rate (default is 5 minutes). So update interval of 5 seconds or for example 60 seconds is no different when comes to amount of stored data in the database.
 3. Entity naming across inverter profiles in this repo is mostly standardized (changed). But don't be scared of changed entity names - entity_ids (If you are coming from different integration HA is smart enough to keep history of all of your sensors and you can even transfer sensor's history under new name - entity_id).  
