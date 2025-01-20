@@ -159,3 +159,23 @@ action:
               entity_id: switch.inverter_grid_export_surplus
 mode: single
 ```
+
+
+# Inverter time synchronization
+**Description**: Set device's time to `now()`
+```
+alias: Inverter time synchronization
+description: Set device's time to `now()`
+trigger:
+  - platform: time
+    at: sensor.sun_next_dawn
+  - event: start
+    trigger: homeassistant
+actions:
+  - data:
+      datetime: "{{ now() }}"
+    target:
+      entity_id: datetime.inverter_date_time
+    action: datetime.set_value
+mode: single
+```
