@@ -40,6 +40,9 @@
 ### BLUESUN
 - [Bluesun.xlsx](https://github.com/user-attachments/files/17939106/Bluesun.xlsx)
 
+### SRNE
+- [SRNE.Solar.Charge.Inverter.MODBUS.Protocol1.96.pdf](https://github.com/user-attachments/files/18642567/SRNE.Solar.Charge.Inverter.MODBUS.Protocol1.96.pdf)
+
 ### hinen
 - [Inverter.Modbus.RTU.Protocol.V1.62.20240927.xlsx](https://github.com/user-attachments/files/17622814/Inverter.Modbus.RTU.Protocol.V1.62.20240927.xlsx)
 
