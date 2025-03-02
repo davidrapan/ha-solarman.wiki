@@ -72,12 +72,12 @@ Power losses = Battery Power + PV1 Power + PV2 Power + ... - Output Power
 
 #### ⚡ Total losses calculation [kWh]:
 ```
-Total losses = Total Energy Import + Total Production + Total Generation + Total Battery Discharge - Total Energy Export - Total Battery Charge - Total Load Consumption
+Total losses = Total Energy Import + Total Production + Total Battery Discharge - Total Energy Export - Total Battery Charge - Total Load Consumption
 ```
 
 #### ⚡ Today's losses calculation [kWh]:
 ```
-Today's losses = Today's Energy Import + Today's Production + Today's Generation + Today's Battery Discharge - Today's Energy Export - Today's Battery Charge - Today's Load Consumption
+Today's losses = Today's Energy Import + Today's Production + Today's Battery Discharge - Today's Energy Export - Today's Battery Charge - Today's Load Consumption
 ```
 
 _To get value which is in Energy Dashboard as "Home Consumption" remove subtraction of Load Consumption from the above._  
