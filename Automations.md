@@ -200,6 +200,6 @@ rest_command:
     headers:
        X-Pvoutput-Apikey: KEY
        X-Pvoutput-SystemId: ID
-    payload: "d={{now().strftime('%Y%m%d')}}&t={{now().strftime('%H:%M')}}&v1={{(states('sensor.inverter_total_production'))|round(0)}}&v2={{(states('sensor.inverter_pv_power'))|round(0)}}&c1=1"
+    payload: "d={{now().strftime('%Y%m%d')}}&t={{now().strftime('%H:%M')}}&v1={{(states('sensor.inverter_total_production'))|round(0)}}&c1=1"
 ```
 _Replace `KEY` and `ID` using yours. More 'bout the parameters [here](https://pvoutput.org/help/api_specification.html#id2)_
