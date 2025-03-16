@@ -160,9 +160,7 @@ action:
 mode: single
 ```
 
-
 # Inverter time synchronization
-**Description**: Set device's time to `now()`
 ```
 alias: Inverter time synchronization
 description: Set device's time to `now()`
@@ -178,4 +176,29 @@ actions:
       entity_id: datetime.inverter_date_time
     action: datetime.set_value
 mode: single
+```
+
+# PVOutput Uploader
+```
+alias: PVOutput Uploader
+description: Uploads production data to PVOutput
+trigger:
+  - platform: time_pattern
+    minutes: /5
+action:
+  - service: rest_command.pvoutput_upload
+    data: {}
+mode: single
+```
+**And configure [RESTful Command](https://www.home-assistant.io/integrations/rest_command/) in `configuration.yaml`:**
+```
+rest_command:
+  pvoutput_upload:
+    url: https://pvoutput.org/service/r2/addstatus.jsp
+    method: post
+    content_type: "application/x-www-form-urlencoded"
+    headers:
+       X-Pvoutput-Apikey: KEY
+       X-Pvoutput-SystemId: ID
+    payload: "d={{now().strftime('%Y%m%d')}}&t={{now().strftime('%H:%M')}}&v1={{(states('sensor.inverter_total_production'))|round(0)}}&v2={{(states('sensor.inverter_grid_power'))|round(0)}}"
 ```
