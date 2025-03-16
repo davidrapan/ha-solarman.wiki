@@ -1,6 +1,6 @@
 _Change 'entity_ids' in following automations accordingly_ 😉
 
-# Inverter Grid Charging Program
+# Grid Charging Program
 **Description**: On Solar forecast change and During T2 set Program 1 SOC  
 **Requirements**: Program 1 Time set to match T2  
 **Dependency**: Solcast PV Forecast
@@ -88,7 +88,7 @@ action:
 mode: single
 ```
 
-# Inverter Grid Charging Reset
+# Grid Charging Reset
 **Description**: At start of every day reset Program 1/3/5 SOC
 ```
 alias: Inverter Grid Charging Reset
@@ -119,7 +119,7 @@ action:
 mode: single
 ```
 
-# Inverter Grid Export Surplus
+# Grid Export Surplus
 **Description**: Control energy surplus export according current spot price  
 **Dependency**: Czech Energy Spot Prices
 ```
@@ -160,7 +160,7 @@ action:
 mode: single
 ```
 
-# Inverter time synchronization
+# Time synchronization
 ```
 alias: Inverter time synchronization
 description: Set device's time to `now()`
