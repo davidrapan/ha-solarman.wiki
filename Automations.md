@@ -1,123 +1,140 @@
 _Change 'entity_ids' in following automations accordingly_ 😉
 
-# Grid Charging Program
-**Description**: On Solar forecast change and During T2 set Program 1 SOC  
-**Requirements**: Program 1 Time set to match T2  
-**Dependency**: Solcast PV Forecast
+# Time of Use
+**Dependency**: Czech Energy Spot Prices, Solcast PV Forecast
 ```
-alias: Inverter Grid Charging Program
-description: Charge battery during T2 on bad solar forecast
-trigger:
-  - platform: time
-    at: sensor.sun_next_dawn
-  - platform: template
-    value_template: >-
-      {% if states('sensor.solcast_pv_forecast_forecast_today') | float > 0
-      %}true{% endif %}
-condition:
-  - condition: time
-    after: "03:00:00"
-    before: "06:00:00"
-  - condition: state
-    entity_id: input_select.grid_metrics_tariff
-    state: T2
-action:
+alias: Time of Use
+description: Controls all Time of Use programs at once throughout the day based on the spot electricity price and solar forecast
+triggers:
+  - trigger: state
+    entity_id:
+      - sensor.grid_metrics_total_cost
+conditions: []
+actions:
   - choose:
       - conditions:
+          - condition: time
+            before: "08:00:00"
           - condition: numeric_state
-            entity_id: sensor.solcast_pv_forecast_forecast_today
-            above: 50
+            entity_id: sensor.grid_metrics_total_cost
+            below: sensor.grid_metrics_total_cost_mean
         sequence:
-          - metadata: {}
+          - sequence:
+              - action: solcast.update_forecasts
+                data: {}
+              - action: solarman.write_multiple_registers
+                metadata: {}
+                data:
+                  device: bd3eff81f9b0984e91f40426cba9c0e1
+                  address: 166
+                  values:
+                    - "{{ states('sensor.inverter_battery_precharge') }}"
+                    - "{{ states('sensor.inverter_battery_precharge') }}"
+                    - "{{ states('sensor.inverter_battery_precharge') }}"
+                    - "{{ states('sensor.inverter_battery_precharge') }}"
+                    - "{{ states('sensor.inverter_battery_precharge') }}"
+                    - "{{ states('sensor.inverter_battery_precharge') }}"
+                    - 1
+                    - 1
+                    - 1
+                    - 1
+                    - 1
+                    - 1
+      - conditions:
+          - condition: time
+            after: "06:00:00"
+          - condition: numeric_state
+            entity_id: sensor.grid_metrics_total_cost
+            below: sensor.grid_metrics_total_cost_mean
+        sequence:
+          - action: solarman.write_multiple_registers
+            metadata: {}
             data:
-              value: "20"
-            target:
-              entity_id: number.inverter_program_1_soc
-            action: number.set_value
+              device: bd3eff81f9b0984e91f40426cba9c0e1
+              address: 166
+              values:
+                - "{{ states('sensor.inverter_battery') }}"
+                - "{{ states('sensor.inverter_battery') }}"
+                - "{{ states('sensor.inverter_battery') }}"
+                - "{{ states('sensor.inverter_battery') }}"
+                - "{{ states('sensor.inverter_battery') }}"
+                - "{{ states('sensor.inverter_battery') }}"
+                - 1
+                - 1
+                - 1
+                - 1
+                - 1
+                - 1
       - conditions:
           - condition: numeric_state
-            entity_id: sensor.solcast_pv_forecast_forecast_today
-            above: 40
+            entity_id: sensor.grid_metrics_total_cost
+            below: sensor.grid_metrics_total_cost_mean
         sequence:
-          - metadata: {}
+          - action: solarman.write_multiple_registers
+            metadata: {}
             data:
-              value: "25"
-            target:
-              entity_id: number.inverter_program_1_soc
-            action: number.set_value
-      - conditions:
-          - condition: numeric_state
-            entity_id: sensor.solcast_pv_forecast_forecast_today
-            above: 30
-        sequence:
-          - metadata: {}
-            data:
-              value: "50"
-            target:
-              entity_id: number.inverter_program_1_soc
-            action: number.set_value
-      - conditions:
-          - condition: numeric_state
-            entity_id: sensor.solcast_pv_forecast_forecast_today
-            below: 25
-        sequence:
-          - metadata: {}
-            data:
-              value: "90"
-            target:
-              entity_id: number.inverter_program_1_soc
-            action: number.set_value
-      - conditions:
-          - condition: numeric_state
-            entity_id: sensor.solcast_pv_forecast_forecast_today
-            below: 15
-        sequence:
-          - metadata: {}
-            data:
-              value: "98"
-            target:
-              entity_id: number.inverter_program_1_soc
-            action: number.set_value
+              device: bd3eff81f9b0984e91f40426cba9c0e1
+              address: 166
+              values:
+                - 80
+                - 80
+                - 80
+                - 80
+                - 80
+                - 80
+                - 0
+                - 0
+                - 0
+                - 0
+                - 0
+                - 0
     default:
-      - metadata: {}
+      - action: solarman.write_multiple_registers
+        metadata: {}
         data:
-          value: "70"
-        target:
-          entity_id: number.inverter_program_1_soc
-        action: number.set_value
+          device: bd3eff81f9b0984e91f40426cba9c0e1
+          address: 166
+          values:
+            - 20
+            - 20
+            - 20
+            - 20
+            - 20
+            - 20
+            - 1
+            - 1
+            - 1
+            - 1
+            - 1
+            - 1
 mode: single
 ```
-
-# Grid Charging Reset
-**Description**: At start of every day reset Program 1/3/5 SOC
+**And create following template sensor `sensor.inverter_battery_precharge`:**
 ```
-alias: Inverter Grid Charging Reset
-description: Resets Program 1/3/5 SOC to default values inverter control
-trigger:
-  - platform: time
-    at: "00:00:00"
-condition: []
-action:
-  - action: number.set_value
-    metadata: {}
-    data:
-      value: "30"
-    target:
-      entity_id: number.inverter_program_1_soc
-  - action: number.set_value
-    metadata: {}
-    data:
-      value: "90"
-    target:
-      entity_id: number.inverter_program_3_soc
-  - action: number.set_value
-    metadata: {}
-    data:
-      value: "60"
-    target:
-      entity_id: number.inverter_program_5_soc
-mode: single
+{% set n = now() %}
+{% set d = n.weekday() %}
+{% set v = states('sensor.solcast_pv_forecast_forecast_today') | float %}
+{% if n.hour > 6 %}
+  {% set v = states('sensor.solcast_pv_forecast_forecast_tomorrow') | float %}
+  {% set d = (d + 1) if d < 6 else 0 %}
+{% endif %}
+{% if v > 40 %}
+  {{ 20 }}
+{% elif v > 35 %}
+  {{ 30 }}
+{% elif v > 30 %}
+  {{ 40 }}
+{% elif v > 25 or (v > 20 and d > 4) %}
+  {{ 50 }}
+{% elif v > 20 or (v > 10 and d > 4) %}
+  {{ 60 }}
+{% elif v > 10 or (v > 5 and d > 4) %}
+  {{ 80 }}
+{% else %}
+  {{ 90 }}
+{% endif %}
 ```
+`sensor.grid_metrics_total_cost` holds price for current hour and `sensor.grid_metrics_total_cost_mean` today's average. Both including the distribution part of the price.
 
 # Grid Export Surplus
 **Description**: Control energy surplus export according current spot price  
