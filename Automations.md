@@ -9,6 +9,10 @@ triggers:
   - trigger: state
     entity_id:
       - sensor.grid_metrics_total_cost
+    for:
+      hours: 0
+      minutes: 0
+      seconds: 15
 conditions: []
 actions:
   - choose:
