@@ -113,12 +113,12 @@ actions:
                 - 90
                 - 90
                 - 90
-                - 0
-                - 0
-                - 0
-                - 0
-                - 0
-                - 0
+                - 1
+                - 1
+                - 1
+                - 1
+                - 1
+                - 1
     default:
       - action: solarman.write_multiple_registers
         metadata: {}
