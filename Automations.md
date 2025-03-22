@@ -48,7 +48,7 @@ actions:
                     - 1
       - conditions:
           - condition: time
-            before: "16:00:00"
+            before: "14:00:00"
           - condition: numeric_state
             entity_id: sensor.grid_metrics_total_cost
             below: sensor.grid_metrics_total_cost_mean
