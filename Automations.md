@@ -3,8 +3,10 @@ _Change 'entity_ids' in following automations accordingly_ 😉
 # Time of Use
 **Dependency**: Czech Energy Spot Prices, Solcast PV Forecast
 ```
-alias: Time of Use
-description: Controls all Time of Use programs at once throughout the day based on the spot electricity price and solar forecast
+alias: Inverter Time of Use
+description: >-
+  Controls all Time of Use programs at once throughout the day based on the spot
+  electricity price and solar forecast
 triggers:
   - trigger: state
     entity_id:
@@ -46,7 +48,32 @@ actions:
                     - 1
       - conditions:
           - condition: time
-            after: "06:00:00"
+            before: "16:00:00"
+          - condition: numeric_state
+            entity_id: sensor.grid_metrics_total_cost
+            below: sensor.grid_metrics_total_cost_mean
+        sequence:
+          - action: solarman.write_multiple_registers
+            metadata: {}
+            data:
+              device: bd3eff81f9b0984e91f40426cba9c0e1
+              address: 166
+              values:
+                - 80
+                - 80
+                - 80
+                - 80
+                - 80
+                - 80
+                - 0
+                - 0
+                - 0
+                - 0
+                - 0
+                - 0
+      - conditions:
+          - condition: time
+            after: "18:00:00"
           - condition: numeric_state
             entity_id: sensor.grid_metrics_total_cost
             below: sensor.grid_metrics_total_cost_mean
@@ -80,12 +107,12 @@ actions:
               device: bd3eff81f9b0984e91f40426cba9c0e1
               address: 166
               values:
-                - 80
-                - 80
-                - 80
-                - 80
-                - 80
-                - 80
+                - 90
+                - 90
+                - 90
+                - 90
+                - 90
+                - 90
                 - 0
                 - 0
                 - 0
