@@ -11,6 +11,8 @@ triggers:
   - trigger: state
     entity_id:
       - sensor.grid_metrics_total_cost
+      - binary_sensor.spot_electricity_is_cheapest
+      - binary_sensor.energy_prices_electricity_is_below_average
     for:
       hours: 0
       minutes: 0
@@ -19,11 +21,11 @@ conditions: []
 actions:
   - choose:
       - conditions:
+          - condition: state
+            entity_id: binary_sensor.energy_prices_electricity_is_cheapest
+            state: "on"
           - condition: time
             before: "08:00:00"
-          - condition: numeric_state
-            entity_id: sensor.grid_metrics_total_cost
-            below: sensor.grid_metrics_total_cost_mean
         sequence:
           - sequence:
               - action: solcast.update_forecasts
@@ -47,36 +49,37 @@ actions:
                     - 1
                     - 1
       - conditions:
+          - condition: state
+            entity_id: binary_sensor.energy_prices_electricity_is_below_average
+            state: "on"
           - condition: time
-            before: "14:00:00"
-          - condition: numeric_state
-            entity_id: sensor.grid_metrics_total_cost
-            below: sensor.grid_metrics_total_cost_mean
+            before: "08:00:00"
         sequence:
-          - action: solarman.write_multiple_registers
-            metadata: {}
-            data:
-              device: bd3eff81f9b0984e91f40426cba9c0e1
-              address: 166
-              values:
-                - 80
-                - 80
-                - 80
-                - 80
-                - 80
-                - 80
-                - 0
-                - 0
-                - 0
-                - 0
-                - 0
-                - 0
+          - sequence:
+              - action: solcast.update_forecasts
+                data: {}
+              - action: solarman.write_multiple_registers
+                metadata: {}
+                data:
+                  device: bd3eff81f9b0984e91f40426cba9c0e1
+                  address: 166
+                  values:
+                    - "{{ states('sensor.inverter_battery_precharge') }}"
+                    - "{{ states('sensor.inverter_battery_precharge') }}"
+                    - "{{ states('sensor.inverter_battery_precharge') }}"
+                    - "{{ states('sensor.inverter_battery_precharge') }}"
+                    - "{{ states('sensor.inverter_battery_precharge') }}"
+                    - "{{ states('sensor.inverter_battery_precharge') }}"
+                    - 0
+                    - 0
+                    - 0
+                    - 0
+                    - 0
+                    - 0
       - conditions:
-          - condition: time
-            after: "18:00:00"
-          - condition: numeric_state
-            entity_id: sensor.grid_metrics_total_cost
-            below: sensor.grid_metrics_total_cost_mean
+          - condition: state
+            entity_id: binary_sensor.energy_prices_electricity_is_cheapest
+            state: "on"
         sequence:
           - action: solarman.write_multiple_registers
             metadata: {}
@@ -84,12 +87,12 @@ actions:
               device: bd3eff81f9b0984e91f40426cba9c0e1
               address: 166
               values:
-                - "{{ states('sensor.inverter_battery') }}"
-                - "{{ states('sensor.inverter_battery') }}"
-                - "{{ states('sensor.inverter_battery') }}"
-                - "{{ states('sensor.inverter_battery') }}"
-                - "{{ states('sensor.inverter_battery') }}"
-                - "{{ states('sensor.inverter_battery') }}"
+                - 90
+                - 90
+                - 90
+                - 90
+                - 90
+                - 90
                 - 1
                 - 1
                 - 1
@@ -97,9 +100,9 @@ actions:
                 - 1
                 - 1
       - conditions:
-          - condition: numeric_state
-            entity_id: sensor.grid_metrics_total_cost
-            below: sensor.grid_metrics_total_cost_mean
+          - condition: state
+            entity_id: binary_sensor.energy_prices_electricity_is_below_average
+            state: "on"
         sequence:
           - action: solarman.write_multiple_registers
             metadata: {}
@@ -107,18 +110,18 @@ actions:
               device: bd3eff81f9b0984e91f40426cba9c0e1
               address: 166
               values:
-                - 90
-                - 90
-                - 90
-                - 90
-                - 90
-                - 90
-                - 1
-                - 1
-                - 1
-                - 1
-                - 1
-                - 1
+                - 80
+                - 80
+                - 80
+                - 80
+                - 80
+                - 80
+                - 0
+                - 0
+                - 0
+                - 0
+                - 0
+                - 0
     default:
       - action: solarman.write_multiple_registers
         metadata: {}
@@ -140,6 +143,12 @@ actions:
             - 1
 mode: single
 ```
+*`sensor.grid_metrics_total_cost` holds price for current hour  
+*`binary_sensor.energy_prices_electricity_is_cheapest` is **On** during few cheapest hours  
+*`binary_sensor.energy_prices_electricity_is_below_average` is **On** during below average price hours
+
+_Everything is calculated including the distribution part of the price._
+
 **And create following template sensor `sensor.inverter_battery_precharge`:**
 ```
 {% set n = now() %}
@@ -149,13 +158,15 @@ mode: single
   {% set v = states('sensor.solcast_pv_forecast_forecast_tomorrow') | float %}
   {% set d = (d + 1) if d < 6 else 0 %}
 {% endif %}
-{% if v > 40 %}
+{% if v > 50 %}
   {{ 20 }}
+{% elif v > 40 %}
+  {{ 25 }}
 {% elif v > 35 %}
   {{ 30 }}
-{% elif v > 30 %}
+{% elif v > 30 or (v > 20 and d > 4) %}
   {{ 40 }}
-{% elif v > 25 or (v > 20 and d > 4) %}
+{% elif v > 25 or (v > 15 and d > 4) %}
   {{ 50 }}
 {% elif v > 20 or (v > 10 and d > 4) %}
   {{ 60 }}
@@ -165,7 +176,6 @@ mode: single
   {{ 90 }}
 {% endif %}
 ```
-`sensor.grid_metrics_total_cost` holds price for current hour and `sensor.grid_metrics_total_cost_mean` today's average. Both including the distribution part of the price.
 
 # Grid Export Surplus
 **Description**: Control energy surplus export according current spot price  
