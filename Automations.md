@@ -5,7 +5,7 @@ _Change 'entity_ids' in following automations accordingly_ 😉
 ```
 alias: Inverter Time of Use
 description: >-
-  Controls all Time of Use programs at once throughout the day based on the spot
+  Controls all Time of Use programs at once throughout the day based on the current
   electricity price and solar forecast
 triggers:
   - trigger: state
