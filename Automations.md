@@ -17,6 +17,8 @@ triggers:
       hours: 0
       minutes: 0
       seconds: 15
+  - trigger: homeassistant
+    event: start
 conditions: []
 actions:
   - choose:
