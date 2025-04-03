@@ -44,7 +44,7 @@
 - [SRNE.Solar.Charge.Inverter.MODBUS.Protocol1.96.pdf](https://github.com/user-attachments/files/18642567/SRNE.Solar.Charge.Inverter.MODBUS.Protocol1.96.pdf)
 
 ### iStorage
-[WRWF-0I003-02.Energy.Storage.System.iStoragE.Series.Northbound.Monitoring.Modbus.Communication.Protocol.V1.04.001.231011.pdf](https://github.com/user-attachments/files/19591427/WRWF-0I003-02.Energy.Storage.System.iStoragE.Series.Northbound.Monitoring.Modbus.Communication.Protocol.V1.04.001.231011.pdf)
+- [WRWF-0I003-02.Energy.Storage.System.iStoragE.Series.Northbound.Monitoring.Modbus.Communication.Protocol.V1.04.001.231011.pdf](https://github.com/user-attachments/files/19591427/WRWF-0I003-02.Energy.Storage.System.iStoragE.Series.Northbound.Monitoring.Modbus.Communication.Protocol.V1.04.001.231011.pdf)
 
 ### hinen
 - [Inverter.Modbus.RTU.Protocol.V1.62.20240927.xlsx](https://github.com/user-attachments/files/17622814/Inverter.Modbus.RTU.Protocol.V1.62.20240927.xlsx)
