@@ -1,7 +1,7 @@
 _Change 'entity_ids' in following automations accordingly_ 😉
 
 # Time of Use
-**Dependency**: Czech Energy Spot Prices, Solcast PV Forecast
+**Dependency**: _Czech Energy Spot Prices_, Solcast PV Forecast
 ```
 alias: Inverter Time of Use
 description: >-
