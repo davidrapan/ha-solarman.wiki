@@ -11,7 +11,7 @@ triggers:
   - trigger: state
     entity_id:
       - sensor.grid_metrics_total_cost
-      - binary_sensor.spot_electricity_is_cheapest
+      - binary_sensor.energy_prices_electricity_is_cheapest
       - binary_sensor.energy_prices_electricity_is_below_average
     for:
       hours: 0
