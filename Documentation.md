@@ -37,11 +37,14 @@
 ### INVT
 - [INVT.Modbus.July.2024.pdf](https://github.com/user-attachments/files/17638743/INVT.Modbus.July.2024.pdf)
 
+### SRNE
+- [SRNE.Solar.Charge.Inverter.MODBUS.Protocol1.96.pdf](https://github.com/user-attachments/files/18642567/SRNE.Solar.Charge.Inverter.MODBUS.Protocol1.96.pdf)
+
 ### BLUESUN
 - [Bluesun.xlsx](https://github.com/user-attachments/files/17939106/Bluesun.xlsx)
 
-### SRNE
-- [SRNE.Solar.Charge.Inverter.MODBUS.Protocol1.96.pdf](https://github.com/user-attachments/files/18642567/SRNE.Solar.Charge.Inverter.MODBUS.Protocol1.96.pdf)
+### Megarevo
+- [Hybrid Inverter_Modbus Protocol.xlsx](https://github.com/user-attachments/files/20112528/Hybrid.Inverter_Modbus.Protocol.xlsx)
 
 ### iStorage
 - [WRWF-0I003-02.Energy.Storage.System.iStoragE.Series.Northbound.Monitoring.Modbus.Communication.Protocol.V1.04.001.231011.pdf](https://github.com/user-attachments/files/19591427/WRWF-0I003-02.Energy.Storage.System.iStoragE.Series.Northbound.Monitoring.Modbus.Communication.Protocol.V1.04.001.231011.pdf)
