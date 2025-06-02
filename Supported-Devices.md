@@ -4,7 +4,7 @@ _Integration should work with really wide range of devices (including all device
 
 # ✔️ Confirmed
 | Device                                       | Autodetection | Profile | Parameters |
-| -------------------------------------------- |     :---:     |    ---: |    :---:   |
+| -------------------------------------------- |     :---:     |    ---: |     ---    |
 | [SUN-4/5/6/7/8/9/10/12K-G03](https://www.deyeinverter.com/deyeinverter/2021/11/10/%E3%80%90b%E3%80%91threephasesun-4-5-6-7-8-10k-g03.pdf) | :heavy_check_mark: | [deye_string](https://github.com/davidrapan/ha-solarman/blob/main/custom_components/solarman/inverter_definitions/deye_string.yaml) |
 | [SUN-3.6/4/4.2/4.6/5/5.2/6/6.2K-G04](https://www.deyeinverter.com/product/single-phase-string-inverter/SUN3-6-4-4-2-4-6-5-5-2-6-6-2KG04P1EUAM2P1-3-66-2kW-Single-Phase-2-MPPT.html) | :heavy_check_mark: | [deye_string](https://github.com/davidrapan/ha-solarman/blob/main/custom_components/solarman/inverter_definitions/deye_string.yaml) |
 | [SUN-1/1.5/2/2.2/2.5/2.7/3/3.3/3.6/4K-G04P1-EU-AM1](https://www.deyeinverter.com/product/single-phase-string-inverter/SUN-1-1.5-2-2.5-3-3.6-4K-G04P1-EU-SinglePhase-AM1.html) | :heavy_check_mark: | [deye_string](https://github.com/davidrapan/ha-solarman/blob/main/custom_components/solarman/inverter_definitions/deye_string.yaml) |
@@ -56,7 +56,7 @@ _Integration should work with really wide range of devices (including all device
 | [ZCS Azzurro HYD 3/6k ZSS HP](https://www.zcsazzurro.com/documentation/azzurro-hybrid-storage-inverter-single-phase-ep5kw) |     | [sofar_g3](https://github.com/davidrapan/ha-solarman/blob/main/custom_components/solarman/inverter_definitions/sofar_g3.yaml) | Battery&nbsp;packs&nbsp;=&nbsp;1 |
 | [ZCS Azzurro HYD 3/6k ZSS](https://www.zcsazzurro.com/inverter/azzurro-hybrid-storage-inverter-hyd-hyd-3000-zss-hyd-6000-zss) |     | [sofar_wifikit](https://github.com/davidrapan/ha-solarman/blob/main/custom_components/solarman/inverter_definitions/sofar_wifikit.yaml) | Scale&nbsp;modifier&nbsp;=&nbsp;True
 | [Afore T6](https://www.aforenergy.com/solutions-products/) |     | [afore_2mppt](https://github.com/davidrapan/ha-solarman/blob/main/custom_components/solarman/inverter_definitions/afore_2mppt.yaml) |
-| [Afore T4](https://www.aforenergy.com/solutions-products/) |     | [afore_bnt-tl-2mppt](https://github.com/davidrapan/ha-solarman/blob/main/custom_components/solarman/inverter_definitions/afore_BNTxxxKTL-2mppt.yaml) |
+| [Afore T4](https://www.aforenergy.com/solutions-products/) |     | [afore_bnt-tl](https://github.com/davidrapan/ha-solarman/blob/main/custom_components/solarman/inverter_definitions/afore_BNTxxxKTL-2mppt.yaml) |
 | [Afore Hybrid Inverter](https://www.aforenergy.com/product/list) |     | [afore_hybrid](https://github.com/davidrapan/ha-solarman/blob/main/custom_components/solarman/inverter_definitions/afore_hybrid.yaml) |
 | [BLUESUN BSE15KH3](https://www.powerbluesun.com/bse15kh3-15kw-three-phase-high-voltage-2mppts-400v_p67.html) |     | [afore_hybrid](https://github.com/davidrapan/ha-solarman/blob/main/custom_components/solarman/inverter_definitions/afore_hybrid.yaml) |
 | [Megarevo R6-15KH3](https://www.megarevo.com.cn/productinfo3.html?_gl=1*l0596y*_up*MQ..&gclid=Cj0KCQjw28W2BhC7ARIsAPerrcKWhqDpYbur5aSi0wfJSITH1ndVCfWe81jIHTmqb7W63K0j9G3ZUjEaAiAyEALw_wcB) |     | [megarevo_r-3h](https://github.com/davidrapan/ha-solarman/blob/main/custom_components/solarman/inverter_definitions/megarevo_r-3h.yaml) |
