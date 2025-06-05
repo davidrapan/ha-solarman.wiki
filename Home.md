@@ -59,6 +59,15 @@ Are fully configurable down to a single sensor but cause register values are in 
 > Even so the default update interval is set to 5 seconds, sometimes it goes up to ~20 seconds because the stick don't want to talk with us. 😊  
 > It's true that this upper bound is artificially set by timing parameters of the integration but it's already fine tunned and anything lower than that is just causing tremendous issues! 🙁
 
+> [!TIP]
+> Add to `configuration.yaml` to prevent spamming of the common Logbook:
+> ```
+> logbook:
+>   exclude:
+>     entity_globs:
+>       - datetime.inverter*_date_time
+> ```
+
 # 🚀 Miscellaneous
 
 Some might wonder why Energy Dashboard shows different(higher) Load Consumption than sensor like for example "Today's Load Consumption. And it's because the Energy Dashboard does it's own calculations by summing up Imported and Produced energy which also includes consumption of the inverter itself + some AC/DC losses along the way."  
