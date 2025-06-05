@@ -60,7 +60,7 @@ Are fully configurable down to a single sensor but cause register values are in 
 > It's true that this upper bound is artificially set by timing parameters of the integration but it's already fine tunned and anything lower than that is just causing tremendous issues! 🙁
 
 > [!TIP]
-> Add to `configuration.yaml` to prevent spamming of the common Logbook:
+> **Add to `configuration.yaml` to prevent spamming of the common Logbook:**
 > ```
 > logbook:
 >   exclude:
@@ -93,7 +93,7 @@ _To get value which is in Energy Dashboard as "Home Consumption" remove subtract
 
 # 🏭 Diagnostics
 
-I was using during the development also this sensor bundle:
+Sensor bundle can be added to `configuration.yaml` to accurately display the last update time:
 ```
 recorder:
   exclude:
