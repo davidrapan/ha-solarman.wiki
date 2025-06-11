@@ -7,7 +7,6 @@ _Here you can read about some of the need-to-knows, excessive integration featur
 > - If you are not living in a place where is energy cost calculated as sum of all three phases (e.g. Germany) but living in a place where is energy cost calculated for each phase individually (e.g. Czechia) in a three-phase systems then set the Zero Export value to at least 50 or 100 W. You will save some money! 😉
 
 # ✍ Changes
-_What you need to know before switching from Stephan Joubert's integration, for example._
 1. Any custom inverter definition profiles (arbitrarily named) has to be within `inverter_definitions/custom/` directory to persist through integration updates, etc.
 2. Sensors update interval is way more frequent but it does mainly affects sensors like current power, etc. And in a way so that you can always have the most recent and accurate information possible for your automations and live view. When comes to the actual data stored within HA that is controlled by recorder. Raw data from sensor states is stored for the duration of recorder's retention period (default 10 days) and any longer history is stored as long-term statistics using only hourly averages. So an update interval of 5 seconds or e.g. 60 seconds makes no difference in terms of the amount of data stored in the database over longer periods of time.
 3. Entity naming across inverter profiles in this repo is mostly standardized (changed). But don't be scared of changed entity names - entity_ids (If you are coming from different integration HA is smart enough to keep history of all of your sensors and you can even transfer sensor's history under new name - entity_id).  
@@ -31,9 +30,6 @@ _More 'bout that [here](https://github.com/davidrapan/ha-solarman/wiki/Naming-Sc
 - Supports configuration of inverter (Battery, Zero Export power, Grid Export Surplus, Work Mode Programs, ...)
   - Number, Select, Switch, Button, Datetime and Time platforms for configuring the inverter
 - Configuring of the inverter **won't interrupt fetching and has long enough timeout to overcome stick unresponsiveness**
-
-> [!WARNING]  
-> It's not possible to install this integration side by side using HACS with the version from Stephan! It will be overwritten when not done manually.
 
 ## ⚙️ Custom Sensors  
 _Which are calculated over data from the inverter_
