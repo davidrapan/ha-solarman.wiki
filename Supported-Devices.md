@@ -1,6 +1,4 @@
-**Supported are both Wireless & Ethernet versions of the Stick Logger.**
-
-_Integration should work with really wide range of devices (including all devices supported by Stephan Joubert's integration)._
+**Integration works w/ almost any solarman-based device and supported are both Wireless & Ethernet versions of the logger.**
 
 # ✔️ Confirmed
 | Device                                       | Autodetection | Profile | Parameters |
