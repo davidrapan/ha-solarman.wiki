@@ -91,6 +91,28 @@ _Custom sensor examples._
       registers: [0x0202]
 ```
 
+# Total Consumption [kWh]
+**Description**: Calculates total energy consumption
+```
+- name: Total Consumption
+  description: Includes total house consumption as well inverter consumption and AC/DC conversion losses
+  class: energy
+  state_class: total_increasing
+  uom: kWh
+  rule: 3
+  digits: 1
+  scale: 0.1
+  sensors:
+    - registers: [0x01F8, 0x01F9]
+    - registers: [0x020A, 0x020B]
+    - registers: [0x0216, 0x0217]
+    - registers: [0x0206, 0x0207]
+    - operator: subtract
+      registers: [0x020C, 0x020D]
+    - operator: subtract
+      registers: [0x0204, 0x0205]
+```
+
 # Today's Consumption [kWh]
 **Description**: Calculates today's energy consumption
 ```
@@ -113,28 +135,6 @@ _Custom sensor examples._
       registers: [0x0209]
     - operator: subtract
       registers: [0x0202]
-```
-
-# Total Consumption [kWh]
-**Description**: Calculates total energy consumption
-```
-- name: Total Consumption
-  description: Includes total house consumption as well inverter consumption and AC/DC conversion losses
-  class: energy
-  state_class: total_increasing
-  uom: kWh
-  rule: 3
-  digits: 1
-  scale: 0.1
-  sensors:
-    - registers: [0x01F8, 0x01F9]
-    - registers: [0x020A, 0x020B]
-    - registers: [0x0216, 0x0217]
-    - registers: [0x0206, 0x0207]
-    - operator: subtract
-      registers: [0x020C, 0x020D]
-    - operator: subtract
-      registers: [0x0204, 0x0205]
 ```
 
 # Battery Power ∇ [W]
