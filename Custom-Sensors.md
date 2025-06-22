@@ -42,6 +42,30 @@ _Custom sensor examples._
       registers: [0x027C, 0x02B6]
 ```
 
+# Total Losses [kWh]
+**Description**: Calculates total energy losses from Total sensors of the inverter
+```
+- name: Total Losses
+  description: Includes total consumption of the inverter device itself as well AC/DC conversion losses
+  class: energy
+  state_class: total_increasing
+  uom: kWh
+  rule: 3
+  digits: 1
+  scale: 0.1
+  sensors:
+    - registers: [0x01F8, 0x01F9]
+    - registers: [0x020A, 0x020B]
+    - registers: [0x0216, 0x0217]
+    - registers: [0x0206, 0x0207]
+    - operator: subtract
+      registers: [0x020C, 0x020D]
+    - operator: subtract
+      registers: [0x020F, 0x0210]
+    - operator: subtract
+      registers: [0x0204, 0x0205]
+```
+
 # Today's Losses [kWh]
 **Description**: Calculates today's energy losses from Today(Daily) sensors of the inverter
 ```
@@ -65,30 +89,6 @@ _Custom sensor examples._
       registers: [0x020E]
     - operator: subtract
       registers: [0x0202]
-```
-
-# Total Losses [kWh]
-**Description**: Calculates total energy losses from Total sensors of the inverter
-```
-- name: Total Losses
-  description: Includes total consumption of the inverter device itself as well AC/DC conversion losses
-  class: energy
-  state_class: total_increasing
-  uom: kWh
-  rule: 3
-  digits: 1
-  scale: 0.1
-  sensors:
-    - registers: [0x01F8, 0x01F9]
-    - registers: [0x020A, 0x020B]
-    - registers: [0x0216, 0x0217]
-    - registers: [0x0206, 0x0207]
-    - operator: subtract
-      registers: [0x020C, 0x020D]
-    - operator: subtract
-      registers: [0x020F, 0x0210]
-    - operator: subtract
-      registers: [0x0204, 0x0205]
 ```
 
 # Today's Consumption [kWh]
