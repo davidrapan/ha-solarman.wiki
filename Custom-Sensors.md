@@ -11,7 +11,6 @@ _Custom sensor examples._
   uom: W
   rule: 1
   digits: 0
-  registers: [0x02A0, 0x02A1, 0x02A2, 0x02A3]
   sensors:
     - registers: [0x02A0]
     - registers: [0x02A1]
@@ -30,7 +29,6 @@ _Custom sensor examples._
   uom: W
   rule: 1
   digits: 0
-  registers: [0x024E, 0x02A0, 0x02A1, 0x02A2, 0x02A3, 0x027C, 0x02B6]
   uint: enforce
   sensors:
     - signed:
@@ -56,7 +54,6 @@ _Custom sensor examples._
   rule: 1
   digits: 1
   scale: 0.1
-  registers: [0x01F5, 0x0208, 0x0211, 0x0203, 0x0209, 0x020E, 0x0202]
   sensors:
     - registers: [0x01F5]
     - registers: [0x0208]
@@ -81,23 +78,6 @@ _Custom sensor examples._
   rule: 3
   digits: 1
   scale: 0.1
-  registers:
-    [
-      0x01F8,
-      0x01F9,
-      0x020A,
-      0x020B,
-      0x0216,
-      0x0217,
-      0x0206,
-      0x0207,
-      0x020C,
-      0x020D,
-      0x020F,
-      0x0210,
-      0x0204,
-      0x0205,
-    ]
   sensors:
     - registers: [0x01F8, 0x01F9]
     - registers: [0x020A, 0x020B]
@@ -124,7 +104,6 @@ _Custom sensor examples._
   rule: 1
   digits: 1
   scale: 0.1
-  registers: [0x01F5, 0x0208, 0x0211, 0x0203, 0x0209, 0x0202]
   sensors:
     - registers: [0x01F5]
     - registers: [0x0208]
@@ -147,21 +126,6 @@ _Custom sensor examples._
   rule: 3
   digits: 1
   scale: 0.1
-  registers:
-    [
-      0x01F8,
-      0x01F9,
-      0x020A,
-      0x020B,
-      0x0216,
-      0x0217,
-      0x0206,
-      0x0207,
-      0x020C,
-      0x020D,
-      0x0204,
-      0x0205,
-    ]
   sensors:
     - registers: [0x01F8, 0x01F9]
     - registers: [0x020A, 0x020B]
