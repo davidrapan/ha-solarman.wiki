@@ -43,6 +43,9 @@
 ### BLUESUN
 - [Bluesun.xlsx](https://github.com/user-attachments/files/17939106/Bluesun.xlsx)
 
+### ANENJI
+- [RS232.Communication.Protocol.V1.0-220209.pdf](https://github.com/user-attachments/files/20907869/RS232.Communication.Protocol.V1.0-220209.pdf)
+
 ### Megarevo
 - [Hybrid Inverter_Modbus Protocol.xlsx](https://github.com/user-attachments/files/20112528/Hybrid.Inverter_Modbus.Protocol.xlsx)
 
