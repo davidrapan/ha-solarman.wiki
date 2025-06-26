@@ -118,7 +118,7 @@ template:
       - name: "Inverter Device Last update"
         unique_id: "inverter_device_last_update"
         availability: "{{ has_value('binary_sensor.inverter_connection') }}"
-        state: "{{ (states.binary_sensor.inverter_connection.last_updated | as_local).strftime('%H:%M:%S') }} ❘ {{ '%02d' % states('sensor.inverter_device_since_last_update') | int(0) }} seconds ago"
+        state: "{{ (states.binary_sensor.inverter_connection.last_updated | as_local).strftime('%H:%M:%S') }} ❘ {{ '%02d' % states('sensor.inverter_device_since_last_update') | int(0) }} s ago"
         icon: "mdi:calendar-clock"
 ```
 Which provides informantion about how long it is since last update (with resolution of seconds).  
