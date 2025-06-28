@@ -850,184 +850,196 @@ card_mod:
 
   _Change 'entitys' in following snippet accordingly_ 😉
   ```
-  type: custom:apexcharts-card
-  view_layout:
-    grid-area: solar
-  header:
-    show: true
-    standard_format: true
-    show_states: true
-    colorize_states: true
-  apex_config:
-    grid:
+type: custom:apexcharts-card
+view_layout:
+  grid-area: solar
+header:
+  show: true
+  show_states: true
+  colorize_states: true
+  standard_format: true
+apex_config:
+  grid:
+    show: false
+  chart:
+    height: 400px
+  tooltip:
+    enabled: true
+    shared: true
+    followCursor: true
+  xaxis:
+    axisTicks:
       show: false
-    chart:
-      height: 400px
+    axisBorder:
+      show: false
     tooltip:
-      enabled: true
-      shared: true
-      followCursor: true
-    xaxis:
-      axisTicks:
-        show: false
-      axisBorder:
-        show: false
-  graph_span: 4d
-  now:
-    show: true
-    label: Now
-  span:
-    start: day
-    offset: '-1day'
-  all_series_config:
-    type: area
+      enabled: false
+graph_span: 4d
+now:
+  show: true
+span:
+  start: day
+  offset: "-1day"
+all_series_config:
+  type: area
+  opacity: 0.3
+  stroke_width: 2
+series:
+  - entity: sensor.inverter_battery
+    name: Battery
+    float_precision: 0
+    type: line
+    color: pink
+    opacity: 0.8
+    yaxis_id: capacity
+    extend_to: now
+    show:
+      legend_value: true
+      in_header: false
+    group_by:
+      func: last
+      duration: 5m
+  - entity: sensor.inverter_pv_power
+    name: Solar Power
+    float_precision: 3
+    color: "#ff9800"
+    yaxis_id: kWh
+    unit: kW
+    transform: return x/1000;
+    extend_to: now
+    show:
+      legend_value: true
+      in_header: false
+    group_by:
+      func: avg
+      duration: 5m
+  - entity: sensor.solcast_pv_forecast_forecast_today
+    name: Today's Forecast
+    extend_to: false
+    color: grey
     opacity: 0.3
-    stroke_width: 2
-  series:
-    - entity: sensor.inverter_battery
-      name: Battery
-      float_precision: 0
-      type: line
-      color: pink
-      opacity: 0.8
-      yaxis_id: capacity
-      extend_to: now
-      show:
-        legend_value: true
-        in_header: false
-      group_by:
-        func: last
-        duration: 5m
-    - entity: sensor.inverter_pv_power
-      name: Solar Power
-      float_precision: 3
-      color: '#ff9800'
-      yaxis_id: kWh
-      unit: kW
-      transform: return x/1000;
-      extend_to: now
-      show:
-        legend_value: true
-        in_header: false
-      group_by:
-        func: avg
-        duration: 5m
-    - entity: sensor.solcast_pv_forecast_forecast_today
-      name: Today's Forecast
-      extend_to: false
-      color: grey
-      opacity: 0.3
-      stroke_width: 0
-      yaxis_id: kWh
-      show:
-        legend_value: false
-        in_header: false
-      data_generator: |
-        return entity.attributes.detailedForecast.map((entry) => {
-              return [new Date(entry.period_start), entry.pv_estimate];
-            });
-    - entity: sensor.solcast_pv_forecast_forecast_tomorrow
-      name: Tomorrow's Forecast
-      float_precision: 3
-      extend_to: false
-      color: grey
-      opacity: 0.3
-      stroke_width: 0
-      yaxis_id: kWh
-      show:
-        legend_value: false
-        in_header: false
-      data_generator: |
-        return entity.attributes.detailedForecast.map((entry) => {
-              return [new Date(entry.period_start), entry.pv_estimate];
-            });
-    - entity: sensor.solcast_pv_forecast_forecast_day_3
-      name: Overmorrow's Forecast
-      float_precision: 3
-      extend_to: false
-      color: grey
-      opacity: 0.3
-      stroke_width: 0
-      yaxis_id: kWh
-      show:
-        legend_value: false
-        in_header: false
-      data_generator: |
-        return entity.attributes.detailedForecast.map((entry) => {
-              return [new Date(entry.period_start), entry.pv_estimate];
-            });
-    - entity: sensor.solcast_pv_forecast_forecast_today
-      yaxis_id: header_only
-      name: Today's Forecast
-      color: grey
-      show:
-        legend_value: true
-        in_header: true
-        in_chart: false
-    - entity: sensor.solcast_pv_forecast_forecast_remaining_today
-      yaxis_id: header_only
-      name: Remaining
-      color: grey
-      show:
-        legend_value: true
-        in_header: true
-        in_chart: false
-    - entity: sensor.solcast_pv_forecast_forecast_tomorrow
-      yaxis_id: header_only
-      name: Tomorrow's Forecast
-      color: grey
-      show:
-        legend_value: true
-        in_header: true
-        in_chart: false
-    - entity: sensor.solcast_pv_forecast_forecast_day_3
-      yaxis_id: header_only
-      name: Overmorrow's Forecast
-      color: grey
-      show:
-        legend_value: true
-        in_header: true
-        in_chart: false
-    - entity: sensor.solcast_pv_forecast_api_last_polled
-      yaxis_id: header_only
-      name: Last updated
-      color: grey
-      unit: ' min.'
-      transform: return ((Date.now()) - (new Date(x).getTime())) / 60 / 60 / 24
-      show:
-        legend_value: true
-        in_header: true
-        in_chart: false
-  yaxis:
-    - id: capacity
-      show: true
-      opposite: true
-      decimals: 0
-      max: 100
-      min: 0
-      apex_config:
-        tickAmount: 5
-    - id: kWh
-      show: true
-      min: 0
-      apex_config:
-        tickAmount: 5
-    - id: header_only
-      show: false
-  card_mod:
-    style:
-      .: |
-        .apexcharts-tooltip {
-          border: 0 !important;
-          border-radius: 4px !important;
-        }
-        .apexcharts-tooltip-title {
-          border-bottom: 0 !important;
-        }
-        .apexcharts-xaxistooltip {
-          display: none;
-        }
-  ```
+    stroke_width: 0
+    yaxis_id: kWh
+    show:
+      legend_value: false
+      in_header: false
+    data_generator: |
+      return entity.attributes.detailedForecast.map((entry) => {
+            return [new Date(entry.period_start), entry.pv_estimate];
+          });
+  - entity: sensor.solcast_pv_forecast_forecast_tomorrow
+    name: Tomorrow's Forecast
+    float_precision: 3
+    extend_to: false
+    color: grey
+    opacity: 0.3
+    stroke_width: 0
+    yaxis_id: kWh
+    show:
+      legend_value: false
+      in_header: false
+    data_generator: |
+      return entity.attributes.detailedForecast.map((entry) => {
+            return [new Date(entry.period_start), entry.pv_estimate];
+          });
+  - entity: sensor.solcast_pv_forecast_forecast_day_3
+    name: Overmorrow's Forecast
+    float_precision: 3
+    extend_to: false
+    color: grey
+    opacity: 0.3
+    stroke_width: 0
+    yaxis_id: kWh
+    show:
+      legend_value: false
+      in_header: false
+    data_generator: |
+      return entity.attributes.detailedForecast.map((entry) => {
+            return [new Date(entry.period_start), entry.pv_estimate];
+          });
+  - entity: sensor.solcast_pv_forecast_forecast_today
+    yaxis_id: header_only
+    name: Today's Forecast
+    color: grey
+    show:
+      legend_value: true
+      in_header: true
+      in_chart: false
+  - entity: sensor.solcast_pv_forecast_forecast_remaining_today
+    yaxis_id: header_only
+    name: Remaining
+    color: grey
+    show:
+      legend_value: true
+      in_header: true
+      in_chart: false
+  - entity: sensor.solcast_pv_forecast_forecast_tomorrow
+    yaxis_id: header_only
+    name: Tomorrow's Forecast
+    color: grey
+    show:
+      legend_value: true
+      in_header: true
+      in_chart: false
+  - entity: sensor.solcast_pv_forecast_forecast_day_3
+    yaxis_id: header_only
+    name: Overmorrow's Forecast
+    color: grey
+    show:
+      legend_value: true
+      in_header: true
+      in_chart: false
+  - entity: sensor.solcast_pv_forecast_api_last_polled
+    yaxis_id: header_only
+    name: Last updated
+    color: grey
+    unit: " min."
+    transform: return ((Date.now()) - (new Date(x).getTime())) / 60 / 60 / 24
+    show:
+      legend_value: true
+      in_header: true
+      in_chart: false
+yaxis:
+  - id: capacity
+    show: true
+    opposite: true
+    decimals: 0
+    max: 100
+    min: 0
+    apex_config:
+      tickAmount: 5
+  - id: kWh
+    show: true
+    min: 0
+    apex_config:
+      tickAmount: 5
+  - id: header_only
+    show: false
+card_mod:
+style:
+    .: |
+        .apexcharts-tooltip, .apexcharts-xaxistooltip {
+        border: 0 !important;
+        border-radius: 4px !important;
+        box-shadow: 0px 0px 8px 4px rgba(10, 10, 10, .2) !important;
+    }
+    .apexcharts-tooltip.apexcharts-active, .apexcharts-xaxistooltip.apexcharts-active {
+        opacity: 1 !important;
+    }
+    .apexcharts-tooltip .apexcharts-tooltip-title, .apexcharts-tooltip .apexcharts-tooltip-text, .apexcharts-xaxistooltip .apexcharts-xaxistooltip-text {
+        font-family: var(--ha-font-family-body) !important;
+    }
+        .apexcharts-tooltip .apexcharts-tooltip-title {
+        padding: 10px 10px 0px 10px !important;
+        background: var(--ha-card-background, var(--card-background-color, #fff)) !important;
+        border-bottom: 0 !important;
+    }
+        .apexcharts-tooltip .apexcharts-tooltip-series-group {
+        padding-bottom: 10px !important;
+    }
+        .apexcharts-tooltip .apexcharts-tooltip-y-group {
+        padding: 0 !important;
+    }
 
 </details>
 <details>
