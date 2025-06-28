@@ -1016,32 +1016,31 @@ yaxis:
   - id: header_only
     show: false
 card_mod:
-style:
+  style:
     .: |
-        .apexcharts-tooltip, .apexcharts-xaxistooltip {
+      .apexcharts-tooltip, .apexcharts-xaxistooltip {
         border: 0 !important;
         border-radius: 4px !important;
         box-shadow: 0px 0px 8px 4px rgba(10, 10, 10, .2) !important;
-    }
-    .apexcharts-tooltip.apexcharts-active, .apexcharts-xaxistooltip.apexcharts-active {
+      }
+      .apexcharts-tooltip.apexcharts-active, .apexcharts-xaxistooltip.apexcharts-active {
         opacity: 1 !important;
-    }
-    .apexcharts-tooltip .apexcharts-tooltip-title, .apexcharts-tooltip .apexcharts-tooltip-text, .apexcharts-xaxistooltip .apexcharts-xaxistooltip-text {
+      }
+      .apexcharts-tooltip .apexcharts-tooltip-title, .apexcharts-tooltip .apexcharts-tooltip-text, .apexcharts-xaxistooltip .apexcharts-xaxistooltip-text {
         font-family: var(--ha-font-family-body) !important;
-    }
-        .apexcharts-tooltip .apexcharts-tooltip-title {
+      }
+      .apexcharts-tooltip .apexcharts-tooltip-title {
         padding: 10px 10px 0px 10px !important;
         background: var(--ha-card-background, var(--card-background-color, #fff)) !important;
         border-bottom: 0 !important;
-    }
-        .apexcharts-tooltip .apexcharts-tooltip-series-group {
+      }
+      .apexcharts-tooltip .apexcharts-tooltip-series-group {
         padding-bottom: 10px !important;
-    }
-        .apexcharts-tooltip .apexcharts-tooltip-y-group {
+      }
+      .apexcharts-tooltip .apexcharts-tooltip-y-group {
         padding: 0 !important;
-    }
+      }
   ```
-
 </details>
 <details>
   <summary>Apexcharts code 2</summary>
@@ -1072,6 +1071,8 @@ apex_config:
       show: false
     axisBorder:
       show: false
+    tooltip:
+      enabled: false
 yaxis:
   - id: left
     decimals: 2
@@ -1177,15 +1178,27 @@ series:
 card_mod:
   style:
     .: |
-      .apexcharts-tooltip {
+      .apexcharts-tooltip, .apexcharts-xaxistooltip {
         border: 0 !important;
         border-radius: 4px !important;
+        box-shadow: 0px 0px 8px 4px rgba(10, 10, 10, .2) !important;
       }
-      .apexcharts-tooltip-title {
+      .apexcharts-tooltip.apexcharts-active, .apexcharts-xaxistooltip.apexcharts-active {
+        opacity: 1 !important;
+      }
+      .apexcharts-tooltip .apexcharts-tooltip-title, .apexcharts-tooltip .apexcharts-tooltip-text, .apexcharts-xaxistooltip .apexcharts-xaxistooltip-text {
+        font-family: var(--ha-font-family-body) !important;
+      }
+      .apexcharts-tooltip .apexcharts-tooltip-title {
+        padding: 10px 10px 0px 10px !important;
+        background: var(--ha-card-background, var(--card-background-color, #fff)) !important;
         border-bottom: 0 !important;
       }
-      .apexcharts-xaxistooltip {
-        display: none;
+      .apexcharts-tooltip .apexcharts-tooltip-series-group {
+        padding-bottom: 10px !important;
+      }
+      .apexcharts-tooltip .apexcharts-tooltip-y-group {
+        padding: 0 !important;
       }
   ```
 </details>
