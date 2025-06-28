@@ -5,7 +5,7 @@
 <details>
   <summary>Code</summary>
 
-  _Change 'entitys' in following snippet accordingly_ 😉
+  _Change entities in following snippet accordingly_ 😉
   ```
   - title: Energy
     path: energy
@@ -754,7 +754,7 @@
 <details>
   <summary>Code</summary>
 
-  _Change 'entitys' in following snippet accordingly_ 😉
+  _Change entities in following snippet accordingly_ 😉
   ```
 type: custom:power-flow-card-plus
 entities:
@@ -848,7 +848,7 @@ card_mod:
 <details>
   <summary>Apexcharts code 1</summary>
 
-  _Change 'entitys' in following snippet accordingly_ 😉
+  _Change entities in following snippet accordingly_ 😉
   ```
 type: custom:apexcharts-card
 view_layout:
@@ -1040,12 +1040,13 @@ style:
         .apexcharts-tooltip .apexcharts-tooltip-y-group {
         padding: 0 !important;
     }
+  ```
 
 </details>
 <details>
   <summary>Apexcharts code 2</summary>
 
-  _Change 'entitys' in following snippet accordingly_ 😉
+  _Change entities in following snippet accordingly_ 😉
   ```
 type: custom:apexcharts-card
 update_interval: 1m
@@ -1191,7 +1192,7 @@ card_mod:
 <details>
   <summary>Plotly code</summary>
 
-  _Change 'entitys' in following snippet accordingly_ 😉
+  _Change entities in following snippet accordingly_ 😉
   ```
 type: custom:plotly-graph
 title: null
@@ -1295,5 +1296,4 @@ entities:
     marker:
       color: pink
   ```
-
 </details>
