@@ -56,7 +56,7 @@ _More 'bout that [here](https://github.com/davidrapan/ha-solarman/wiki/Custom-se
 Are fully configurable down to a single sensor but cause register values are in nature requested in batches is possible that some will update more frequently just because value was present in the response so it's a no brainer to also update it in the sensor from HA's side.
 
 > [!TIP]
-> **Add to `configuration.yaml` to prevent spam in the global Logbook:**
+> **Add to `configuration.yaml` to prevent spam of Date & Time updates in the global Logbook:**
 > ```
 > logbook:
 >   exclude:
