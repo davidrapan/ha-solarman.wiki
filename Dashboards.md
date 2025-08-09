@@ -26,63 +26,54 @@
                 decimals: 0
                 unit: W
               - entity: sensor.inverter_grid_l1_voltage
-                decimals: 1
                 unit: V
               - entity: sensor.inverter_grid_l2_power
                 decimals: 0
                 unit: W
               - entity: sensor.inverter_grid_l2_voltage
-                decimals: 1
                 unit: V
               - entity: sensor.inverter_grid_l3_power
                 decimals: 0
                 unit: W
               - entity: sensor.inverter_grid_l3_voltage
-                decimals: 1
                 unit: V
               - entity: sensor.inverter_grid_frequency
-                decimals: 2
                 unit: Hz
               - entity: sensor.grid_metrics_total_cost
-                decimals: 2
                 unit: CZK
-                name: Price per kWh
-              - entity: sensor.grid_today_energy_sold
+                name: Per kWh
+              - entity: sensor.inverter_today_energy_export
                 unit: kWh
                 name: Export
-              - entity: sensor.grid_today_energy_bought
+              - entity: sensor.inverter_today_energy_import
                 unit: kWh
                 name: Import
             show:
               horseshoe_style: autominmax
             layout:
               hlines:
-                - id: 0
-                  xpos: 50
+                - xpos: 50
                   ypos: 40
                   length: 70
                   styles:
-                    - stroke: rgb(59, 60, 62);
-                - id: 1
-                  xpos: 50
+                    - stroke: var(--disabled-text-color);
+                - xpos: 50
                   ypos: 60
                   length: 70
                   styles:
-                    - stroke: rgb(59, 60, 62);
+                    - stroke: var(--disabled-text-color);
               vlines:
-                - id: 0
-                  xpos: 37
+                - xpos: 37
                   ypos: 50
                   length: 18
                   styles:
-                    - stroke: rgb(59, 60, 62);
+                    - stroke: var(--disabled-text-color);
                     - stroke-linecap: square;
-                - id: 1
-                  xpos: 63
+                - xpos: 63
                   ypos: 50
                   length: 18
                   styles:
-                    - stroke: rgb(59, 60, 62);
+                    - stroke: var(--disabled-text-color);
                     - stroke-linecap: square;
               states:
                 - id: 0
@@ -187,17 +178,10 @@
                     - text-anchor: start;
             horseshoe_scale:
               min: 0
-              max: 12000
+              max: 22080
               width: 6
             color_stops:
-              '0': '#488fc2'
-              '2000': '#488fc2'
-            card_mod:
-              style: |
-                ha-card {
-                  --ha-card-background: var(--card-background-color);
-                  color: var(--primary-color); 
-                }
+              '0': var(--energy-grid-consumption-color)
       - type: grid
         cards:
           - type: custom:flex-horseshoe-card
@@ -217,40 +201,35 @@
                 unit: W
                 name: West
               - entity: sensor.inverter_pv1_voltage
-                decimals: 1
                 unit: V
               - entity: sensor.inverter_pv2_voltage
-                decimals: 1
                 unit: V
               - entity: sensor.inverter_pv1_current
-                decimals: 1
                 unit: A
               - entity: sensor.inverter_pv2_current
-                decimals: 1
                 unit: A
               - entity: sensor.inverter_today_production
                 unit: kWh
                 name: Production
               - entity: sensor.solcast_pv_forecast_forecast_remaining_today
+                decimals: 1
                 unit: kWh
                 name: Remaining
             show:
               horseshoe_style: autominmax
             layout:
               hlines:
-                - id: 0
-                  xpos: 50
+                - xpos: 50
                   ypos: 40
                   length: 70
                   styles:
-                    - stroke: rgb(59, 60, 62);
+                    - stroke: var(--disabled-text-color);
               vlines:
-                - id: 0
-                  xpos: 50
+                - xpos: 50
                   ypos: 60
                   length: 39
                   styles:
-                    - stroke: rgb(59, 60, 62);
+                    - stroke: var(--disabled-text-color);
               states:
                 - id: 0
                   entity_index: 0
@@ -323,7 +302,7 @@
                   align: center
                   icon_size: 1.2
                   styles:
-                    - color: orange;
+                    - color: var(--energy-solar-color);
               names:
                 - id: 0
                   entity_index: 0
@@ -364,14 +343,8 @@
               max: 12000
               width: 6
             color_stops:
-              '0': orange
-              '2000': orange
-            card_mod:
-              style: |
-                ha-card {
-                  --ha-card-background: var(--card-background-color);
-                  color: var(--primary-color); 
-                }
+              '0': var(--energy-solar-color)
+              '2000': var(--energy-solar-color)
           - type: custom:flex-horseshoe-card
             view_layout:
               grid-area: g2
@@ -381,21 +354,17 @@
                 unit: W
                 name: Battery
               - entity: sensor.inverter_battery_voltage
-                decimals: 2
                 unit: V
               - entity: sensor.inverter_battery_current
-                decimals: 2
                 unit: A
               - entity: sensor.inverter_battery
                 decimals: 0
                 unit: '%'
               - entity: sensor.inverter_battery_state
-              - entity: sensor.inverter_today_battery_life_cycles
-                decimals: 1
-              - entity: sensor.inverter_battery_soh
+              - entity: sensor.energy_management_battery
+              - entity: sensor.inverter_battery_capacity
                 decimals: 1
               - entity: sensor.inverter_battery_temperature
-                decimals: 1
                 unit: °C
               - entity: sensor.inverter_today_battery_discharge
                 unit: kWh
@@ -407,25 +376,22 @@
               horseshoe_style: autominmax
             layout:
               hlines:
-                - id: 0
-                  xpos: 50
+                - xpos: 50
                   ypos: 40
                   length: 70
                   styles:
-                    - stroke: rgb(59, 60, 62);
-                - id: 0
-                  xpos: 50
+                    - stroke: var(--disabled-text-color);
+                - xpos: 50
                   ypos: 60
                   length: 70
                   styles:
-                    - stroke: rgb(59, 60, 62);
+                    - stroke: var(--disabled-text-color);
               vlines:
-                - id: 0
-                  xpos: 50
+                - xpos: 50
                   ypos: 50
                   length: 18
                   styles:
-                    - stroke: rgb(59, 60, 62);
+                    - stroke: var(--disabled-text-color);
                     - stroke-linecap: square;
               states:
                 - id: 0
@@ -504,16 +470,14 @@
                   align: start
                   size: 0
                   styles:
-                    - color: white;
                     - '--mdc-icon-size': 0.65em;
-                - id: 0
+                - id: 1
                   entity_index: 6
-                  xpos: 80
+                  xpos: 78
                   ypos: 65.5
                   align: end
                   size: 0
                   styles:
-                    - color: white;
                     - '--mdc-icon-size': 0.65em;
               names:
                 - id: 0
@@ -541,14 +505,8 @@
               max: 7500
               width: 6
             color_stops:
-              '0': pink
-              '2000': pink
-            card_mod:
-              style: |
-                ha-card {
-                  --ha-card-background: var(--card-background-color);
-                  color: var(--primary-color);
-                }
+              '0': var(--energy-battery-in-color)
+        column_span: 1
       - type: grid
         cards:
           - type: custom:flex-horseshoe-card
@@ -563,19 +521,16 @@
                 decimals: 0
                 unit: W
               - entity: sensor.inverter_load_l1_voltage
-                decimals: 1
                 unit: V
               - entity: sensor.inverter_load_l2_power
                 decimals: 0
                 unit: W
               - entity: sensor.inverter_load_l2_voltage
-                decimals: 1
                 unit: V
               - entity: sensor.inverter_load_l3_power
                 decimals: 0
                 unit: W
               - entity: sensor.inverter_load_l3_voltage
-                decimals: 1
                 unit: V
               - entity: sensor.inverter_temperature
                 unit: °C
@@ -593,32 +548,28 @@
               horseshoe_style: autominmax
             layout:
               hlines:
-                - id: 0
-                  xpos: 50
+                - xpos: 50
                   ypos: 40
                   length: 70
                   styles:
-                    - stroke: rgb(59, 60, 62);
-                - id: 1
-                  xpos: 50
+                    - stroke: var(--disabled-text-color);
+                - xpos: 50
                   ypos: 60
                   length: 70
                   styles:
-                    - stroke: rgb(59, 60, 62);
+                    - stroke: var(--disabled-text-color);
               vlines:
-                - id: 0
-                  xpos: 37
+                - xpos: 37
                   ypos: 50
                   length: 18
                   styles:
-                    - stroke: rgb(59, 60, 62);
+                    - stroke: var(--disabled-text-color);
                     - stroke-linecap: square;
-                - id: 1
-                  xpos: 63
+                - xpos: 63
                   ypos: 50
                   length: 18
                   styles:
-                    - stroke: rgb(59, 60, 62);
+                    - stroke: var(--disabled-text-color);
                     - stroke-linecap: square;
               states:
                 - id: 0
@@ -730,17 +681,10 @@
                     - text-anchor: start;
             horseshoe_scale:
               min: 0
-              max: 12000
+              max: 22080
               width: 6
             color_stops:
-              '0': '#5fb6ad'
-              '2000': '#5fb6ad'
-            card_mod:
-              style: |
-                ha-card {
-                  --ha-card-background: var(--card-background-color);
-                  color: var(--primary-color); 
-                }
+              '0': var(--energy-battery-out-color)
     cards: []
     max_columns: 3
   ```
