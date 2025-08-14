@@ -38,10 +38,8 @@ _Which are calculated over data from the inverter_
   - Today's Losses
   - Total Losses
 - Battery (for devices which don't provide those through registers)
-  - SOH
+  - Capacity (Estimated during (dis)charging)
   - State ["charging", "idle", "discharging"]
-  - Today's Battery Life Cycles
-  - Total Battery Life Cycles
 
 _More 'bout that [here](https://github.com/davidrapan/ha-solarman/wiki/Custom-sensors)_
 
