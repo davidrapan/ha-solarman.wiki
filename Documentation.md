@@ -24,6 +24,9 @@
   - [211208 - Afore T6 communication protocol V1.0-211109.xlsx](https://github.com/user-attachments/files/17139137/211208.-.Afore.T6.communication.protocol.V1.0-211109.xlsx)
 - T4: [MODBUS RTU for 3 phase inverters AFORE T4 protcol.pdf](https://github.com/user-attachments/files/17586963/MODBUS.RTU.for.3.phase.inverters.AFORE.T4.protcol.pdf)
 
+### Megarevo
+- [Hybrid Inverter_Modbus Protocol.xlsx](https://github.com/user-attachments/files/20112528/Hybrid.Inverter_Modbus.Protocol.xlsx)
+
 ### Solarman
 - DTSD422-D3: [Solarman DTSD422-D3_modbus_1730182189251_mwaox_CN.xlsx](https://github.com/user-attachments/files/17587006/Solarman.DTSD422-D3_modbus_1730182189251_mwaox_CN.xlsx)
 - DDZY422-D2: [DDZY422-D2型单相远程费控智能电能表-modbus通讯内容（HT-YF2018-0929-01）_1729757263801_10de75.xlsx](https://github.com/user-attachments/files/17586995/DDZY422-D2.-modbus.HT-YF2018-0929-01._1729757263801_10de75.xlsx)
@@ -51,9 +54,6 @@
 
 ### EG4
 - [EG4-18KPV-12LV-Modbus-Protocol.pdf](https://github.com/user-attachments/files/22581155/EG4-18KPV-12LV-Modbus-Protocol.pdf)
-
-### Megarevo
-- [Hybrid Inverter_Modbus Protocol.xlsx](https://github.com/user-attachments/files/20112528/Hybrid.Inverter_Modbus.Protocol.xlsx)
 
 ### iStorage
 - [WRWF-0I003-02.Energy.Storage.System.iStoragE.Series.Northbound.Monitoring.Modbus.Communication.Protocol.V1.04.001.231011.pdf](https://github.com/user-attachments/files/19591427/WRWF-0I003-02.Energy.Storage.System.iStoragE.Series.Northbound.Monitoring.Modbus.Communication.Protocol.V1.04.001.231011.pdf)
