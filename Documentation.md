@@ -46,6 +46,9 @@
 ### ANENJI
 - [RS232.Communication.Protocol.V1.0-220209.pdf](https://github.com/user-attachments/files/20907869/RS232.Communication.Protocol.V1.0-220209.pdf)
 
+### INHENERGY
+- [INHENERGY_GPRSWIFI_Modbus_protocal_V1.08_20250317.docx](https://github.com/user-attachments/files/22581126/INHENERGY_GPRSWIFI_Modbus_protocal_V1.08_20250317.docx) [[EN](https://github.com/user-attachments/files/22581130/INHENERGY_GPRSWIFI_Modbus_protocal_V1.08_20250317_EN.docx)]
+
 ### Megarevo
 - [Hybrid Inverter_Modbus Protocol.xlsx](https://github.com/user-attachments/files/20112528/Hybrid.Inverter_Modbus.Protocol.xlsx)
 
