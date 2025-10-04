@@ -3,7 +3,7 @@
 ### Deye
 - Three Phase: [MODBUSRTU三相储能通信规约V105.2-20240401.pdf](https://github.com/user-attachments/files/18215441/MODBUSRTU.V105.2-20240401.pdf)
   - SG01HP3: [MODBUSRTU.V104.3.1.1111_SG01-HP3-AM2.pdf](https://github.com/user-attachments/files/16597916/MODBUSRTU.V104.3.1.1111_SG01-HP3-AM2.pdf)  
-- Hybrid & 2/4MPPT:
+- Single Phase, String & Microinverters:
 [Deye Modbus protocol V118.pdf](https://github.com/user-attachments/files/16597960/Deye.Modbus.protocol.V118.pdf)  
 
 ### Sofar
