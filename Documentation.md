@@ -1,8 +1,7 @@
 # 🚌 Modbus
 
 ### Deye
-- Three Phase: [MODBUS.RTU.V105.4-20240814.pdf](https://github.com/user-attachments/files/22990113/MODBUS.RTU.V105.4-20240814.pdf)
-  - SG01HP3: [MODBUSRTU.V104.3.1.1111_SG01-HP3-AM2.pdf](https://github.com/user-attachments/files/16597916/MODBUSRTU.V104.3.1.1111_SG01-HP3-AM2.pdf)  
+- Three Phase: [MODBUS.RTU.V105.4-20240814.pdf](https://github.com/user-attachments/files/22990113/MODBUS.RTU.V105.4-20240814.pdf) [[MODBUSRTU.V104.3.1.1111_SG01-HP3-AM2.pdf](https://github.com/user-attachments/files/16597916/MODBUSRTU.V104.3.1.1111_SG01-HP3-AM2.pdf)]
 - Single Phase, String & Microinverters:
 [Deye Modbus protocol V118.pdf](https://github.com/user-attachments/files/16597960/Deye.Modbus.protocol.V118.pdf)  
 
