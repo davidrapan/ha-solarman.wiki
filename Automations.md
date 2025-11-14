@@ -1,182 +1,144 @@
-_Change 'entity_ids' in following automations accordingly_ 😉
+_Change 'entity_ids' and 'device' in following automations accordingly_ 😉
 
 # Time of Use
-**Dependency**: _Czech Energy Spot Prices_, Solcast PV Forecast
+**Dependency**: [Energy Management](https://github.com/davidrapan/ha-energy), Solcast PV Forecast
 ```
-alias: Inverter Time of Use
+alias: "Inverter: Time of Use"
 description: >-
-  Controls all Time of Use programs at once throughout the day based on the current
-  electricity price and solar forecast
+  Controls all Time of Use programs at once throughout the day based on the
+  current electricity price and solar forecast
 triggers:
   - trigger: state
     entity_id:
-      - sensor.grid_metrics_total_cost
-      - binary_sensor.energy_prices_electricity_is_cheapest
-      - binary_sensor.energy_prices_electricity_is_below_average
+      - sensor.energy_management_battery
+      - binary_sensor.energy_management_battery_charge_from_grid
+      - sensor.energy_management_cost_rate
     for:
       hours: 0
       minutes: 0
-      seconds: 15
-  - trigger: homeassistant
-    event: start
-conditions: []
+      seconds: 0
+  - trigger: state
+    entity_id:
+      - binary_sensor.inverter_connection
+    to: "on"
+conditions:
+  - condition: template
+    value_template: >-
+      {{ has_value('sensor.energy_management_battery') and
+      has_value('binary_sensor.energy_management_battery_charge_from_grid') }}
+  - condition: state
+    entity_id: binary_sensor.inverter_connection
+    state: "on"
 actions:
-  - choose:
-      - conditions:
-          - condition: state
-            entity_id: binary_sensor.energy_prices_electricity_is_cheapest
-            state: "on"
-          - condition: time
-            before: "08:00:00"
-        sequence:
-          - sequence:
-              - action: solcast.update_forecasts
-                data: {}
-              - action: solarman.write_multiple_registers
-                metadata: {}
-                data:
-                  device: bd3eff81f9b0984e91f40426cba9c0e1
-                  address: 166
-                  values:
-                    - "{{ states('sensor.inverter_battery_precharge') }}"
-                    - "{{ states('sensor.inverter_battery_precharge') }}"
-                    - "{{ states('sensor.inverter_battery_precharge') }}"
-                    - "{{ states('sensor.inverter_battery_precharge') }}"
-                    - "{{ states('sensor.inverter_battery_precharge') }}"
-                    - "{{ states('sensor.inverter_battery_precharge') }}"
-                    - 1
-                    - 1
-                    - 1
-                    - 1
-                    - 1
-                    - 1
-      - conditions:
-          - condition: state
-            entity_id: binary_sensor.energy_prices_electricity_is_below_average
-            state: "on"
-          - condition: time
-            before: "08:00:00"
-        sequence:
-          - sequence:
-              - action: solcast.update_forecasts
-                data: {}
-              - action: solarman.write_multiple_registers
-                metadata: {}
-                data:
-                  device: bd3eff81f9b0984e91f40426cba9c0e1
-                  address: 166
-                  values:
-                    - "{{ states('sensor.inverter_battery_precharge') }}"
-                    - "{{ states('sensor.inverter_battery_precharge') }}"
-                    - "{{ states('sensor.inverter_battery_precharge') }}"
-                    - "{{ states('sensor.inverter_battery_precharge') }}"
-                    - "{{ states('sensor.inverter_battery_precharge') }}"
-                    - "{{ states('sensor.inverter_battery_precharge') }}"
-                    - 0
-                    - 0
-                    - 0
-                    - 0
-                    - 0
-                    - 0
-      - conditions:
-          - condition: state
-            entity_id: binary_sensor.energy_prices_electricity_is_cheapest
-            state: "on"
-        sequence:
-          - action: solarman.write_multiple_registers
-            metadata: {}
-            data:
-              device: bd3eff81f9b0984e91f40426cba9c0e1
-              address: 166
-              values:
-                - 90
-                - 90
-                - 90
-                - 90
-                - 90
-                - 90
-                - 1
-                - 1
-                - 1
-                - 1
-                - 1
-                - 1
-      - conditions:
-          - condition: state
-            entity_id: binary_sensor.energy_prices_electricity_is_below_average
-            state: "on"
-        sequence:
-          - action: solarman.write_multiple_registers
-            metadata: {}
-            data:
-              device: bd3eff81f9b0984e91f40426cba9c0e1
-              address: 166
-              values:
-                - 80
-                - 80
-                - 80
-                - 80
-                - 80
-                - 80
-                - 0
-                - 0
-                - 0
-                - 0
-                - 0
-                - 0
-    default:
+  - sequence:
       - action: solarman.write_multiple_registers
         metadata: {}
         data:
           device: bd3eff81f9b0984e91f40426cba9c0e1
           address: 166
           values:
-            - 20
-            - 20
-            - 20
-            - 20
-            - 20
-            - 20
-            - 1
-            - 1
-            - 1
-            - 1
-            - 1
-            - 1
+            - "{{ states('sensor.energy_management_battery') }}"
+            - "{{ states('sensor.energy_management_battery') }}"
+            - "{{ states('sensor.energy_management_battery') }}"
+            - "{{ states('sensor.energy_management_battery') }}"
+            - "{{ states('sensor.energy_management_battery') }}"
+            - "{{ states('sensor.energy_management_battery') }}"
+            - >-
+              {{ 1 if
+              is_state('binary_sensor.energy_management_battery_charge_from_grid',
+              'on') else 0 }}
+            - >-
+              {{ 1 if
+              is_state('binary_sensor.energy_management_battery_charge_from_grid',
+              'on') else 0 }}
+            - >-
+              {{ 1 if
+              is_state('binary_sensor.energy_management_battery_charge_from_grid',
+              'on') else 0 }}
+            - >-
+              {{ 1 if
+              is_state('binary_sensor.energy_management_battery_charge_from_grid',
+              'on') else 0 }}
+            - >-
+              {{ 1 if
+              is_state('binary_sensor.energy_management_battery_charge_from_grid',
+              'on') else 0 }}
+            - >-
+              {{ 1 if
+              is_state('binary_sensor.energy_management_battery_charge_from_grid',
+              'on') else 0 }}
+      - if:
+          - condition: state
+            entity_id: binary_sensor.energy_management_battery_charge_from_grid
+            state: "on"
+        then:
+          - if:
+              - condition: template
+                value_template: >-
+                  {{ states('number.inverter_battery_max_charging_current') !=
+                  states('number.inverter_battery_grid_charging_current') }}
+            then:
+              - action: number.set_value
+                metadata: {}
+                data:
+                  value: >-
+                    {{ states('number.inverter_battery_grid_charging_current')
+                    }}
+                target:
+                  entity_id: number.inverter_battery_max_charging_current
+        else:
+          - if:
+              - condition: template
+                value_template: >-
+                  {{ states('number.inverter_battery_max_charging_current') !=
+                  120 }}
+            then:
+              - action: number.set_value
+                metadata: {}
+                data:
+                  value: "120"
+                target:
+                  entity_id: number.inverter_battery_max_charging_current
+      - if:
+          - condition: numeric_state
+            entity_id: sensor.energy_management_compensation_rate
+            below: 0
+        then:
+          - if:
+              - condition: state
+                entity_id: switch.inverter_export_surplus
+                state: "on"
+            then:
+              - action: switch.turn_off
+                metadata: {}
+                data: {}
+                target:
+                  entity_id: switch.inverter_export_surplus
+              - action: number.set_value
+                metadata: {}
+                data:
+                  value: "120"
+                target:
+                  entity_id: number.inverter_zero_export_power
+        else:
+          - if:
+              - condition: state
+                entity_id: switch.inverter_export_surplus
+                state: "off"
+            then:
+              - action: switch.turn_on
+                metadata: {}
+                data: {}
+                target:
+                  entity_id: switch.inverter_export_surplus
+              - action: number.set_value
+                metadata: {}
+                data:
+                  value: "20"
+                target:
+                  entity_id: number.inverter_zero_export_power
 mode: single
-```
-*`sensor.grid_metrics_total_cost` holds price for current hour  
-*`binary_sensor.energy_prices_electricity_is_cheapest` is **On** during few cheapest hours  
-*`binary_sensor.energy_prices_electricity_is_below_average` is **On** during below average price hours
-
-_Everything is calculated including the distribution part of the price._
-
-**And create following template sensor `sensor.inverter_battery_precharge`:**
-```
-{% set n = now() %}
-{% set d = n.weekday() %}
-{% set v = states('sensor.solcast_pv_forecast_forecast_today') | float %}
-{% if n.hour > 6 %}
-  {% set v = states('sensor.solcast_pv_forecast_forecast_tomorrow') | float %}
-  {% set d = (d + 1) if d < 6 else 0 %}
-{% endif %}
-{% if v > 50 %}
-  {{ 20 }}
-{% elif v > 40 %}
-  {{ 25 }}
-{% elif v > 35 %}
-  {{ 30 }}
-{% elif v > 30 or (v > 20 and d > 4) %}
-  {{ 40 }}
-{% elif v > 25 or (v > 15 and d > 4) %}
-  {{ 50 }}
-{% elif v > 20 or (v > 10 and d > 4) %}
-  {{ 60 }}
-{% elif v > 10 or (v > 5 and d > 4) %}
-  {{ 80 }}
-{% else %}
-  {{ 90 }}
-{% endif %}
+max_exceeded: silent
 ```
 
 # Grid Export Surplus
