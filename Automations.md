@@ -141,47 +141,6 @@ mode: single
 max_exceeded: silent
 ```
 
-# Grid Export Surplus
-**Description**: Control energy surplus export according current spot price  
-**Dependency**: Czech Energy Spot Prices
-```
-alias: Inverter Grid Export Surplus
-description: Export Surplus when non negative spot price
-trigger:
-  - platform: template
-    value_template: "{% if has_value('sensor.current_spot_electricity_price') %}true{% endif %}"
-condition: []
-action:
-  - choose:
-      - conditions:
-          - condition: numeric_state
-            entity_id: sensor.current_spot_electricity_price
-            below: 0
-          - condition: state
-            entity_id: switch.inverter_grid_export_surplus
-            state: "on"
-        sequence:
-          - service: switch.turn_off
-            metadata: {}
-            data: {}
-            target:
-              entity_id: switch.inverter_grid_export_surplus
-      - conditions:
-          - condition: numeric_state
-            entity_id: sensor.current_spot_electricity_price
-            above: 0
-          - condition: state
-            entity_id: switch.inverter_grid_export_surplus
-            state: "off"
-        sequence:
-          - service: switch.turn_on
-            metadata: {}
-            data: {}
-            target:
-              entity_id: switch.inverter_grid_export_surplus
-mode: single
-```
-
 # Time synchronization
 ```
 alias: Inverter time synchronization
