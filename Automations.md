@@ -68,38 +68,6 @@ actions:
               is_state('binary_sensor.energy_management_battery_charge_from_grid',
               'on') else 0 }}
       - if:
-          - condition: state
-            entity_id: binary_sensor.energy_management_battery_charge_from_grid
-            state: "on"
-        then:
-          - if:
-              - condition: template
-                value_template: >-
-                  {{ states('number.inverter_battery_max_charging_current') !=
-                  states('number.inverter_battery_grid_charging_current') }}
-            then:
-              - action: number.set_value
-                metadata: {}
-                data:
-                  value: >-
-                    {{ states('number.inverter_battery_grid_charging_current')
-                    }}
-                target:
-                  entity_id: number.inverter_battery_max_charging_current
-        else:
-          - if:
-              - condition: template
-                value_template: >-
-                  {{ states('number.inverter_battery_max_charging_current') !=
-                  120 }}
-            then:
-              - action: number.set_value
-                metadata: {}
-                data:
-                  value: "120"
-                target:
-                  entity_id: number.inverter_battery_max_charging_current
-      - if:
           - condition: numeric_state
             entity_id: sensor.energy_management_compensation_rate
             below: 0
