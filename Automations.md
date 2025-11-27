@@ -31,42 +31,43 @@ conditions:
     state: "on"
 actions:
   - sequence:
-      - action: solarman.write_multiple_registers
+      - variables:
+          charge_from_grid: >-
+            {{ 1 if
+            is_state('binary_sensor.energy_management_battery_charge_from_grid',
+            'on') else 0 }}
+      - action: solarman.read_holding_registers
         metadata: {}
         data:
-          device: bd3eff81f9b0984e91f40426cba9c0e1
+          count: 7
           address: 166
-          values:
-            - "{{ states('sensor.energy_management_battery') }}"
-            - "{{ states('sensor.energy_management_battery') }}"
-            - "{{ states('sensor.energy_management_battery') }}"
-            - "{{ states('sensor.energy_management_battery') }}"
-            - "{{ states('sensor.energy_management_battery') }}"
-            - "{{ states('sensor.energy_management_battery') }}"
-            - >-
-              {{ 1 if
-              is_state('binary_sensor.energy_management_battery_charge_from_grid',
-              'on') else 0 }}
-            - >-
-              {{ 1 if
-              is_state('binary_sensor.energy_management_battery_charge_from_grid',
-              'on') else 0 }}
-            - >-
-              {{ 1 if
-              is_state('binary_sensor.energy_management_battery_charge_from_grid',
-              'on') else 0 }}
-            - >-
-              {{ 1 if
-              is_state('binary_sensor.energy_management_battery_charge_from_grid',
-              'on') else 0 }}
-            - >-
-              {{ 1 if
-              is_state('binary_sensor.energy_management_battery_charge_from_grid',
-              'on') else 0 }}
-            - >-
-              {{ 1 if
-              is_state('binary_sensor.energy_management_battery_charge_from_grid',
-              'on') else 0 }}
+          device: bd3eff81f9b0984e91f40426cba9c0e1
+        response_variable: resp
+      - if:
+          - condition: template
+            enabled: true
+            value_template: >-
+              {{ states('sensor.energy_management_battery') | float != resp[166]
+              or charge_from_grid != resp[172] }}
+        then:
+          - action: solarman.write_multiple_registers
+            metadata: {}
+            data:
+              device: bd3eff81f9b0984e91f40426cba9c0e1
+              address: 166
+              values:
+                - "{{ states('sensor.energy_management_battery') }}"
+                - "{{ states('sensor.energy_management_battery') }}"
+                - "{{ states('sensor.energy_management_battery') }}"
+                - "{{ states('sensor.energy_management_battery') }}"
+                - "{{ states('sensor.energy_management_battery') }}"
+                - "{{ states('sensor.energy_management_battery') }}"
+                - "{{ charge_from_grid }}"
+                - "{{ charge_from_grid }}"
+                - "{{ charge_from_grid }}"
+                - "{{ charge_from_grid }}"
+                - "{{ charge_from_grid }}"
+                - "{{ charge_from_grid }}"
       - if:
           - condition: numeric_state
             entity_id: sensor.energy_management_compensation_rate
