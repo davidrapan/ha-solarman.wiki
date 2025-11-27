@@ -111,7 +111,7 @@ max_exceeded: silent
 
 # Time synchronization
 ```
-alias: Inverter: Time synchronization
+alias: "Inverter: Time synchronization"
 description: Set device's time to `now()`
 trigger:
   - platform: time
