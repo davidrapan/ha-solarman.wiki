@@ -24,7 +24,7 @@
 - T4: [MODBUS RTU for 3 phase inverters AFORE T4 protcol.pdf](https://github.com/user-attachments/files/17586963/MODBUS.RTU.for.3.phase.inverters.AFORE.T4.protcol.pdf)
 
 ### Megarevo
-- [Hybrid Inverter_Modbus Protocol.xlsx](https://github.com/user-attachments/files/20112528/Hybrid.Inverter_Modbus.Protocol.xlsx)
+- [Hybrid.Inverter_Modbus.Protocol_V2.12.xlsx](https://github.com/user-attachments/files/23865181/Hybrid.Inverter_Modbus.Protocol_V2.12.xlsx)
 
 ### Solarman
 - DTSD422-D3: [Solarman DTSD422-D3_modbus_1730182189251_mwaox_CN.xlsx](https://github.com/user-attachments/files/17587006/Solarman.DTSD422-D3_modbus_1730182189251_mwaox_CN.xlsx)
