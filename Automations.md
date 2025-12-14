@@ -1,7 +1,7 @@
 _Change 'entity_ids' and 'device' in following automations accordingly_ 😉
 
 # Time of Use
-**Dependency**: [Energy Management](https://github.com/davidrapan/ha-energy), Solcast PV Forecast
+**Dependency**: [Energy Management](https://github.com/davidrapan/ha-energy) (w/ [Solcast PV Forecast](https://github.com/BJReplay/ha-solcast-solar))
 ```
 alias: "Inverter: Time of Use"
 description: >-
