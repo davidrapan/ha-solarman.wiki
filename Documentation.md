@@ -46,7 +46,7 @@
 - [INVT.Modbus.July.2024.pdf](https://github.com/user-attachments/files/17638743/INVT.Modbus.July.2024.pdf)
 
 ### SRNE
-- [SRNE.Solar.Charge.Inverter.MODBUS.Protocol1.96.pdf](https://github.com/user-attachments/files/18642567/SRNE.Solar.Charge.Inverter.MODBUS.Protocol1.96.pdf)
+- [SRNE.MODBUS.Monitoring.Protocol.Register.Address.-V2.04.pdf](https://github.com/user-attachments/files/24327594/SRNE.MODBUS.Monitoring.Protocol.Register.Address.-V2.04.pdf)
 
 ### BLUESUN
 - [Bluesun.xlsx](https://github.com/user-attachments/files/17939106/Bluesun.xlsx)
