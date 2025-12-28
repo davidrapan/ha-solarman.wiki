@@ -1,4 +1,4 @@
-**Integration works w/ almost any solarman-based device and supported are both Wireless & Ethernet versions of the logger.**
+**Works w/ almost any solarman-based device and supported are both Wireless & Ethernet versions of the logger.**
 
 # ✔️ Confirmed
 | Device                                       | Autodetection | Profile | Parameters |
