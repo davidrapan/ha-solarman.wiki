@@ -1,6 +1,6 @@
 _Change 'entity_ids' and 'device' in following automations accordingly_ 😉
 
-# Time of Use
+# Time of Use ([Blueprint](https://gist.github.com/davidrapan/da8ac00d382c4f0d1db81d9e5ac6992c))
 **Dependency**: [Energy Management](https://github.com/davidrapan/ha-energy) (w/ [Solcast PV Forecast](https://github.com/BJReplay/ha-solcast-solar))
 ```
 alias: "Inverter: Time of Use"
