@@ -1,12 +1,10 @@
 _Change 'entity_ids' and 'device' in following automations accordingly_ 😉
 
-# Time of Use ([Blueprint](https://gist.github.com/davidrapan/da8ac00d382c4f0d1db81d9e5ac6992c))
+# Energy Management (Time of Use) [[Blueprint](https://gist.github.com/davidrapan/da8ac00d382c4f0d1db81d9e5ac6992c)]
 **Dependency**: [Energy Management](https://github.com/davidrapan/ha-energy) (w/ [Solcast PV Forecast](https://github.com/BJReplay/ha-solcast-solar))
 ```
-alias: "Inverter: Time of Use"
-description: >-
-  Controls all Time of Use programs at once throughout the day based on the
-  current electricity price and solar forecast
+alias: "Inverter: Energy Management"
+description: Controls the inverter time of use schedule based on electricity prices and solar forecasts.
 triggers:
   - trigger: state
     entity_id:
