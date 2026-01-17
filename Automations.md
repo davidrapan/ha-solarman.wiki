@@ -110,19 +110,27 @@ max_exceeded: silent
 
 # Time synchronization
 ```
-alias: "Inverter: Time synchronization"
-description: Set device's time to `now()`
-trigger:
-  - platform: time
-    at: sensor.sun_next_dawn
-  - event: start
-    trigger: homeassistant
+alias: "Inverter: Time Synchronization"
+description: "Set device's time to `now().replace(microsecond=0) + timedelta(seconds=1)`"
+triggers:
+  - trigger: sun
+    event: sunrise
+    offset: 0
+  - trigger: state
+    entity_id:
+      - binary_sensor.inverter_connection
+    to: "on"
+conditions:
+  - condition: state
+    entity_id: binary_sensor.inverter_connection
+    state: "on"
 actions:
   - data:
-      datetime: "{{ now() }}"
+      datetime: "{{ now().replace(microsecond=0) + timedelta(seconds=1) }}"
     target:
       entity_id: datetime.inverter_date_time
     action: datetime.set_value
+max_exceeded: silent
 mode: single
 ```
 
