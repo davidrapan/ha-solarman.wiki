@@ -69,3 +69,6 @@
 
 ### swatten
 - [Swatten.inverter.Modbus.table.xlsx](https://github.com/user-attachments/files/17558047/Swatten.inverter.Modbus.table.xlsx)
+
+### selfa
+- [SFH_SELFA.Hybrid.Inverter.MODBUS.RTU.Protocol.pdf](https://github.com/user-attachments/files/24816245/SFH_SELFA.Hybrid.Inverter.MODBUS.RTU.Protocol.pdf)
